@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cms.example/schemas/theme-definition-1.1.json",
+  "title": "Theme Definition v1.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "tokens",
+    "themeVersion"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "tokens": {
+      "type": "object",
+      "required": [
+        "color"
+      ],
+      "properties": {
+        "color": {
+          "type": "object"
+        },
+        "typography": {
+          "type": "object"
+        },
+        "spacing": {
+          "type": "object"
+        },
+        "radius": {
+          "type": "object"
+        },
+        "shadow": {
+          "type": "object"
+        },
+        "border": {
+          "type": "object"
+        },
+        "effect": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "componentPresets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "widgetRef",
+          "presetId",
+          "tokens"
+        ],
+        "properties": {
+          "widgetRef": {
+            "type": "object",
+            "required": [
+              "pluginId",
+              "widgetId"
+            ],
+            "properties": {
+              "pluginId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "widgetId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "additionalProperties": false
+          },
+          "presetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "tokens": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "cssEntry": {
+      "type": "string"
+    },
+    "configSchema": {
+      "type": "object"
+    },
+    "defaultConfig": {
+      "type": "object"
+    },
+    "themeVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$"
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# GitHub Copilot instructions
+
+Before making changes, read `AGENTS.md` and `AI_DEVELOPMENT_CONSTRAINTS.md`, then inspect the relevant architecture/SDK documents, JSON Schemas, examples, and existing code. Follow the locked stack: Public Nuxt 4/Vue 3/TypeScript/SSR/Pinia; Admin Vue 3/Vite/TypeScript/Element Plus/Vue Router/Pinia; Backend Java/Spring Boot/MyBatis; MySQL and Redis. Do not replace frameworks, add unapproved dependencies, change frozen protocols, bypass registries/permissions, or merge subsystem responsibilities. Stop and report conflicts instead of inventing a decision. Report only checks actually executed.

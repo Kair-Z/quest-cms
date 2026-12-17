@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cms.example/schemas/widget-definition-1.1.json",
+  "title": "Widget Definition v1.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "widgetVersion",
+    "componentEntry",
+    "name",
+    "configSchema",
+    "defaultConfig",
+    "configVersion",
+    "capabilities",
+    "compatibility"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "componentEntry": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "configSchema": {
+      "type": "object"
+    },
+    "defaultConfig": {
+      "type": "object"
+    },
+    "configVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repeatable",
+        "nestable",
+        "responsive",
+        "ssrMode",
+        "editorPreview"
+      ],
+      "properties": {
+        "repeatable": {
+          "type": "boolean"
+        },
+        "nestable": {
+          "type": "boolean"
+        },
+        "responsive": {
+          "type": "boolean"
+        },
+        "ssrMode": {
+          "enum": [
+            "ssr",
+            "client-only",
+            "ssr-required"
+          ]
+        },
+        "editorPreview": {
+          "type": "boolean"
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "supportedConfigVersions"
+      ],
+      "properties": {
+        "supportedConfigVersions": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "uniqueItems": true
+        },
+        "supportedWidgetVersions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$"
+          }
+        }
+      }
+    },
+    "styleSchema": {
+      "type": "object"
+    },
+    "widgetVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "templateSchemaVersion": "1.1",
+  "id": "com.personal.template.portfolio-home",
+  "name": "Portfolio Home",
+  "version": "1.0.0",
+  "templateType": "page",
+  "category": "portfolio",
+  "pageType": "home",
+  "pageSchemaVersion": "1.1",
+  "payloadType": "page-schema",
+  "dependencies": {
+    "plugins": [
+      {
+        "pluginId": "com.example.blog",
+        "versionRange": "^1.2.0",
+        "optional": false
+      }
+    ],
+    "widgets": [
+      {
+        "pluginId": "com.example.blog",
+        "widgetId": "latest-posts",
+        "widgetVersionRange": "^1.0.0",
+        "optional": false
+      }
+    ],
+    "themes": [
+      {
+        "pluginId": "com.personal.theme.minimal",
+        "themeId": "minimal",
+        "themeVersionRange": "^1.0.0",
+        "optional": true
+      }
+    ],
+    "layouts": [
+      {
+        "pluginId": "com.personal.layout.sidebar",
+        "layoutId": "sidebar",
+        "layoutVersionRange": "^1.0.0",
+        "optional": true
+      }
+    ]
+  },
+  "preview": {
+    "cover": "./preview/cover.webp",
+    "screenshots": [
+      "./preview/desktop.webp"
+    ]
+  },
+  "entry": "./schema/page.json",
+  "metadata": {
+    "author": "Official",
+    "license": "MIT"
+  }
+}

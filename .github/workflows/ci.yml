@@ -1,0 +1,80 @@
+name: CMS Guardrails CI
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  protocol-and-stack:
+    name: Protocol and stack policy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r scripts/requirements.txt
+      - run: python scripts/validate_protocols.py
+      - run: node scripts/check-stack.mjs
+
+  frontend:
+    name: Frontend - ${{ matrix.app }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [public-web, admin-web]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check project files
+        id: project
+        shell: bash
+        run: |
+          if [[ -f "apps/${{ matrix.app }}/package.json" ]]; then echo "exists=true" >> "$GITHUB_OUTPUT"; else echo "exists=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Install dependencies
+        if: steps.project.outputs.exists == 'true'
+        working-directory: apps/${{ matrix.app }}
+        run: npm ci
+      - name: Type check
+        if: steps.project.outputs.exists == 'true'
+        working-directory: apps/${{ matrix.app }}
+        run: npm run typecheck --if-present
+      - name: Lint
+        if: steps.project.outputs.exists == 'true'
+        working-directory: apps/${{ matrix.app }}
+        run: npm run lint --if-present
+      - name: Build
+        if: steps.project.outputs.exists == 'true'
+        working-directory: apps/${{ matrix.app }}
+        run: npm run build
+      - name: Report missing app
+        if: steps.project.outputs.exists != 'true'
+        run: echo 'Frontend project not scaffolded yet; checks skipped. Update workflow when its path is finalized.'
+
+  backend:
+    name: Backend - Maven verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Build and test
+        shell: bash
+        run: |
+          if [[ -x backend/mvnw ]]; then cd backend && ./mvnw -B verify
+          elif [[ -f backend/pom.xml ]]; then cd backend && mvn -B verify
+          else echo 'Backend Maven project not scaffolded; checks skipped.'; fi

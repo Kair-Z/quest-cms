@@ -1,0 +1,14 @@
+---
+description: Mandatory architecture and technology constraints for the CMS monorepo
+alwaysApply: true
+---
+
+Before any task, read `AGENTS.md` and `AI_DEVELOPMENT_CONSTRAINTS.md`, then inspect relevant files under `docs/protocols/`, the corresponding JSON Schema/examples, and existing implementation.
+
+Locked stack:
+- Public: Nuxt 4 + Vue 3 + TypeScript + SSR + Pinia.
+- Admin: Vue 3 + Vite + TypeScript + Element Plus + Vue Router + Pinia.
+- Backend: Java + Spring Boot + MyBatis.
+- Database: MySQL; cache: Redis.
+
+Do not replace frameworks, add unapproved dependencies, alter frozen protocols, bypass Core/Registry/permission boundaries, or merge Layout/Theme/Template/Widget responsibilities. Do not execute unknown remote plugin code during SSR or load untrusted backend JARs into the Core JVM. If a requirement conflicts with the protocols or is undefined, stop the conflicting implementation and report the issue. Inspect existing code before editing, keep changes scoped, run applicable checks, and report only checks actually executed.

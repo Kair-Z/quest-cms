@@ -1,0 +1,62 @@
+{
+  "id": "sidebar",
+  "layoutVersion": "1.0.0",
+  "name": "Sidebar Layout",
+  "componentEntry": "./dist/layouts/sidebar.js",
+  "regions": [
+    {
+      "id": "header",
+      "role": "header",
+      "accepts": [
+        "widget-ref"
+      ],
+      "multiple": true,
+      "required": false
+    },
+    {
+      "id": "sidebar",
+      "role": "sidebar",
+      "accepts": [
+        "widget-ref",
+        "core-slot-ref"
+      ],
+      "multiple": true,
+      "required": false
+    },
+    {
+      "id": "main",
+      "role": "main",
+      "accepts": [],
+      "multiple": false,
+      "required": true
+    },
+    {
+      "id": "footer",
+      "role": "footer",
+      "accepts": [
+        "widget-ref",
+        "core-slot-ref"
+      ],
+      "multiple": true,
+      "required": false
+    }
+  ],
+  "capabilities": {
+    "responsive": true,
+    "ssr": true
+  },
+  "configSchema": {
+    "type": "object"
+  },
+  "defaultConfig": {
+    "sidebarPosition": "left"
+  },
+  "presets": [
+    {
+      "presetId": "left-sidebar",
+      "config": {
+        "sidebarPosition": "left"
+      }
+    }
+  ]
+}

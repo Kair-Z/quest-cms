@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cms.example/schemas/layout-definition-1.1.json",
+  "title": "Layout Definition v1.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "componentEntry",
+    "regions",
+    "capabilities",
+    "configSchema",
+    "defaultConfig",
+    "layoutVersion"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "componentEntry": {
+      "type": "string"
+    },
+    "regions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "role",
+          "accepts",
+          "multiple"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "role": {
+            "enum": [
+              "header",
+              "primary-navigation",
+              "sidebar",
+              "main",
+              "aside",
+              "footer",
+              "overlay",
+              "custom"
+            ]
+          },
+          "accepts": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "widget-ref",
+                "core-slot-ref"
+              ]
+            }
+          },
+          "multiple": {
+            "type": "boolean"
+          },
+          "required": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "responsive",
+        "ssr"
+      ],
+      "properties": {
+        "responsive": {
+          "type": "boolean"
+        },
+        "ssr": {
+          "type": "boolean"
+        }
+      }
+    },
+    "configSchema": {
+      "type": "object"
+    },
+    "defaultConfig": {
+      "type": "object"
+    },
+    "presets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "presetId",
+          "config"
+        ],
+        "properties": {
+          "presetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "config": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "layoutVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
+  "$comment": "额外语义校验：必须且只能有一个 role=main；main.required=true 且 accepts=[]；组件树必须恰好渲染一次 CorePageOutlet。"
+}

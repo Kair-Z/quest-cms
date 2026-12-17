@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "policyVersion": 1,
+  "mode": "protected-stack",
+  "description": "Protect the approved framework stack and block known incompatible alternatives. Add project-specific packages to approvedDependencies after review.",
+  "apps": {
+    "public": {
+      "path": "apps/public-web",
+      "requiredDependencies": ["vue", "pinia"],
+      "requiredDevDependencies": ["nuxt", "typescript"],
+      "forbiddenDependencies": ["next", "react", "react-dom", "@angular/core", "vue-cli-service", "@vitejs/plugin-vue2"]
+    },
+    "admin": {
+      "path": "apps/admin-web",
+      "requiredDependencies": ["vue", "element-plus", "pinia", "vue-router"],
+      "requiredDevDependencies": ["vite", "typescript"],
+      "forbiddenDependencies": ["next", "react", "react-dom", "@angular/core", "ant-design-vue", "naive-ui", "@arco-design/web-vue", "nuxt"]
+    }
+  },
+  "backend": {
+    "pom": "backend/pom.xml",
+    "requiredArtifacts": [
+      {"groupId": "org.springframework.boot", "artifactId": "spring-boot-starter-web"},
+      {"groupId": "org.mybatis.spring.boot", "artifactId": "mybatis-spring-boot-starter"}
+    ],
+    "forbiddenArtifacts": [
+      {"groupId": "org.springframework.boot", "artifactId": "spring-boot-starter-data-jpa"},
+      {"groupId": "org.hibernate.orm", "artifactId": "hibernate-core"}
+    ]
+  },
+  "approvedDependencies": {
+    "public": [],
+    "admin": [],
+    "backend": []
+  },
+  "enforceApprovedList": false,
+  "notes": [
+    "The initial policy checks protected stack requirements and known forbidden alternatives.",
+    "After the real package manifests and pom.xml are established, review all direct dependencies and populate approvedDependencies.",
+    "Set enforceApprovedList=true only after the baseline is complete; otherwise legitimate existing dependencies may be blocked.",
+    "This policy checks declared dependencies, not transitive dependencies or runtime behavior."
+  ]
+}

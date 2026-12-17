@@ -1,0 +1,404 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cms.example/schemas/plugin-manifest-1.1.json",
+  "title": "CMS Plugin Manifest v1.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifestVersion",
+    "id",
+    "name",
+    "version",
+    "kind",
+    "publisher",
+    "compatibility",
+    "runtime",
+    "entry",
+    "dependencies",
+    "permissions",
+    "contributes"
+  ],
+  "properties": {
+    "manifestVersion": {
+      "const": "1.1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+([.-][a-z0-9]+)+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$"
+    },
+    "kind": {
+      "enum": [
+        "feature",
+        "layout",
+        "theme",
+        "integration",
+        "system"
+      ]
+    },
+    "publisher": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "core",
+        "pluginApi"
+      ],
+      "properties": {
+        "core": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pluginApi": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "admin",
+        "public"
+      ],
+      "properties": {
+        "admin": {
+          "enum": [
+            "browser-build",
+            "none"
+          ]
+        },
+        "public": {
+          "enum": [
+            "nuxt-build",
+            "none"
+          ]
+        },
+        "server": {
+          "enum": [
+            "core-managed",
+            "external-process",
+            "remote-service",
+            "none"
+          ]
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "admin": {
+          "type": "string",
+          "pattern": "^\\./(?!\\.\\.)[A-Za-z0-9_./-]+$"
+        },
+        "public": {
+          "type": "string",
+          "pattern": "^\\./(?!\\.\\.)[A-Za-z0-9_./-]+$"
+        },
+        "server": {
+          "type": "string",
+          "pattern": "^\\./(?!\\.\\.)[A-Za-z0-9_./-]+$"
+        }
+      },
+      "minProperties": 1
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plugins"
+      ],
+      "properties": {
+        "plugins": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "versionRange",
+              "optional"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "versionRange": {
+                "type": "string",
+                "minLength": 1
+              },
+              "optional": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "permissions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9.*:_-]*$"
+      }
+    },
+    "contributes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "adminMenus": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "definition"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "definition": {
+                "type": "string",
+                "pattern": "^\\./(?!\\.\\.)[A-Za-z0-9_./-]+$"
+              }
+            }
+          }
+        },
+        "adminRoutes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "definition"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "definition": {
+                "type": "string",
+                "pattern": "^\\./(?!\\.\\.)[A-Za-z0-9_./-]+$"
+              }
+            }
+          }
+        },
+        "publicRoutes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "definition"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "definition": {
+                "type": "string",
+                "pattern": "^\\./(?!\\.\\.)[A-Za-z0-9_./-]+$"
+              }
+            }
+          }
+        },
+        "widgets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "definition"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "definition": {
+                "type": "string",
+                "pattern": "^\\./(?!\\.\\.)[A-Za-z0-9_./-]+$"
+              }
+            }
+          }
+        },
+        "layouts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "definition"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "definition": {
+                "type": "string",
+                "pattern": "^\\./(?!\\.\\.)[A-Za-z0-9_./-]+$"
+              }
+            }
+          }
+        },
+        "themes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "definition"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "definition": {
+                "type": "string",
+                "pattern": "^\\./(?!\\.\\.)[A-Za-z0-9_./-]+$"
+              }
+            }
+          }
+        },
+        "integrations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "definition"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "definition": {
+                "type": "string",
+                "pattern": "^\\./(?!\\.\\.)[A-Za-z0-9_./-]+$"
+              }
+            }
+          }
+        },
+        "services": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "definition"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "definition": {
+                "type": "string",
+                "pattern": "^\\./(?!\\.\\.)[A-Za-z0-9_./-]+$"
+              }
+            }
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "definition"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "definition": {
+                "type": "string",
+                "pattern": "^\\./(?!\\.\\.)[A-Za-z0-9_./-]+$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "activate": {
+          "type": "string",
+          "pattern": "^\\./(?!\\.\\.)[A-Za-z0-9_./-]+$"
+        },
+        "deactivate": {
+          "type": "string",
+          "pattern": "^\\./(?!\\.\\.)[A-Za-z0-9_./-]+$"
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}
