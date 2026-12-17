@@ -3,10 +3,10 @@
 | 字段 | 内容 |
 |---|---|
 | 编号 | ADR-0003 |
-| 状态 | Accepted（实施延后至批次 C） |
+| 状态 | Accepted（批次 C 已实施） |
 | 日期 | 2026-12-17 |
 | 决策者 | 项目负责人 |
-| 实施批次 | 批次 C（本 ADR 仅记录决策） |
+| 实施批次 | 批次 C |
 
 ## 背景
 
@@ -25,6 +25,7 @@
 - 正面：单一锁文件保证可复现；共享包可通过 workspace 链接复用；CI 与本地命令统一。
 - 负面/代价：首次 `npm install` 需网络；根锁文件变更影响所有 workspace，PR Review 需关注；`npm run --workspaces` 不保证依赖拓扑顺序，构建顺序需在批次 C 验证。
 - 协议影响：无。
+- 实施记录（2026-12-17，批次 C）：已创建根 `package.json`（`workspaces: ["apps/*","packages/*"]`）与唯一根 `package-lock.json`；初始化 `apps/public-web`、`apps/admin-web`、`packages/{shared,plugin-sdk,widget-sdk,protocol}`；在根目录执行 `npm ci` 后可复现安装并运行 workspace 脚本。
 
 ## 参考
 

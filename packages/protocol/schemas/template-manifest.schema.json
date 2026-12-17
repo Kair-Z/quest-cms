@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:quest-cms:schema:template-manifest:1.1",
+  "title": "CMS Template Manifest v1.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "templateSchemaVersion",
+    "id",
+    "name",
+    "version",
+    "templateType",
+    "pageSchemaVersion",
+    "dependencies",
+    "entry"
+  ],
+  "properties": {
+    "templateSchemaVersion": {
+      "const": "1.1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+([.-][a-z0-9]+)+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$"
+    },
+    "templateType": {
+      "enum": [
+        "page",
+        "section",
+        "site"
+      ]
+    },
+    "category": {
+      "type": "string"
+    },
+    "pageType": {
+      "type": "string"
+    },
+    "pageSchemaVersion": {
+      "type": "string"
+    },
+    "payloadType": {
+      "enum": [
+        "page-schema",
+        "section-node",
+        "section-content"
+      ]
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plugins",
+        "widgets",
+        "themes",
+        "layouts"
+      ],
+      "properties": {
+        "plugins": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "pluginId",
+              "versionRange",
+              "optional"
+            ],
+            "properties": {
+              "pluginId": {
+                "type": "string"
+              },
+              "versionRange": {
+                "type": "string"
+              },
+              "optional": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "widgets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "pluginId",
+              "widgetId",
+              "widgetVersionRange",
+              "optional"
+            ],
+            "properties": {
+              "pluginId": {
+                "type": "string"
+              },
+              "widgetId": {
+                "type": "string"
+              },
+              "widgetVersionRange": {
+                "type": "string"
+              },
+              "optional": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "themes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "pluginId",
+              "themeId",
+              "themeVersionRange",
+              "optional"
+            ],
+            "properties": {
+              "pluginId": {
+                "type": "string"
+              },
+              "themeId": {
+                "type": "string"
+              },
+              "optional": {
+                "type": "boolean"
+              },
+              "themeVersionRange": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "layouts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "pluginId",
+              "layoutId",
+              "layoutVersionRange",
+              "optional"
+            ],
+            "properties": {
+              "pluginId": {
+                "type": "string"
+              },
+              "layoutId": {
+                "type": "string"
+              },
+              "optional": {
+                "type": "boolean"
+              },
+              "layoutVersionRange": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "preview": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cover": {
+          "type": "string"
+        },
+        "screenshots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "entry": {
+      "type": "string",
+      "pattern": "^\\./(?!\\.\\.)[A-Za-z0-9_./-]+$"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "templateType": {
+            "const": "page"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "payloadType"
+        ],
+        "properties": {
+          "payloadType": {
+            "const": "page-schema"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "templateType": {
+            "const": "section"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "payloadType"
+        ],
+        "properties": {
+          "payloadType": {
+            "enum": [
+              "section-node",
+              "section-content"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

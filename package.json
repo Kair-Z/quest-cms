@@ -1,0 +1,29 @@
+{
+  "name": "quest-cms",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.22.3 <23",
+    "npm": ">=10 <11"
+  },
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "protocol:sync": "node scripts/sync-protocol-schemas.mjs",
+    "protocol:check": "node scripts/sync-protocol-schemas.mjs --check"
+  },
+  "devDependencies": {
+    "@typescript-eslint/parser": "8.76.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-vue": "10.13.0",
+    "typescript": "5.9.3",
+    "vue-eslint-parser": "10.5.1"
+  }
+}

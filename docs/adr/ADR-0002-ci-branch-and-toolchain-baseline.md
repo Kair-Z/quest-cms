@@ -21,7 +21,7 @@
 1. 保留 `master` 分支，不执行远端分支重命名；CI 的 `push`/`pull_request` 监听 `master`。GitHub 分支保护由负责人在仓库设置中配置（本仓库文件无法修改该外部设置）。
 2. 保持 Java 17、现有 Spring Boot 版本，不升级；CI `setup-java` 使用 `java-version: '17'`。
 3. 本地与 CI 后端构建统一使用根目录 Maven Wrapper：`bash ./mvnw -B verify`（CI）与 `./mvnw -B verify`（本地；脚本在无执行位时回退 `bash ./mvnw`）。
-4. Python 解释器探测顺序为 `python3 → python → py -3`；Hook 与本地脚本不再每次联网执行 `pip install`，而是在 `jsonschema` 缺失时给出明确安装指令。
+4. Python 解释器探测顺序（2026-12-17 修订，替代原 `python3 → python → py -3`）为 `python → py -3 → python3`；每个候选必须实际执行 `import jsonschema` 验证（Python 3），跳过 WindowsApps 执行别名，导入失败则继续尝试下一个，并输出最终选中的解释器路径与版本。Hook 与本地脚本不再每次联网执行 `pip install`，而是在 `jsonschema` 缺失时给出明确安装指令。
 5. Hook 与 CI 分工：
    - `pre-commit`：执行 `scripts/run-local-checks.sh --guard-only`（协议校验 + 技术栈策略，快速）。
    - `pre-push`：执行 `scripts/run-local-checks.sh --skip-guard`（本地可用的前后端检查，不重复协议守卫）。

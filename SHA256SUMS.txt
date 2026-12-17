@@ -1,25 +1,25 @@
 # SHA256SUMS.txt — scope: protocol, fixture and guardrail assets only.
 # Included: guard config (.cursor/.githooks/.github/config), AGENTS/constraints/CLAUDE/README,
 # docs/adr/**, docs/migrations/**, docs/protocols/** (docs, schemas, examples, tests manifest/fixtures),
-# and scripts/** including validator self-tests.
-# Excluded: backend/server/** (Java/Maven), root pom.xml/mvnw, build outputs, IDE/Git data,
-# runtime data. This is NOT a whole-repository checksum manifest.
-# SHA256SUMS.txt itself cannot contain its own hash.
+# packages/protocol/schemas/** (generated schema mirror), and scripts/** including validator self-tests/schema sync.
+# Excluded: backend/server/** (Java/Maven), apps/**, packages/** (except generated protocol schema mirror),
+# root package.json/package-lock.json/pom.xml/mvnw, build outputs, IDE/Git data, runtime data.
+# This is NOT a whole-repository checksum manifest; SHA256SUMS.txt itself cannot include its own hash.
 b5cefb886209a3faaca1dbca0e6acef24ce33648a9c877c93dc573c6450148de  .cursor/rules/cms-project.mdc
 18dd7b3ca2e83cc5177c004e6f6e34f9f1874fd5c838a3883fc3feb79859777d  .githooks/pre-commit
 dcbd69be127b01f9c68ca1a45cb8825cbc8f9cbfbe5858830643122a6c54943a  .githooks/pre-push
 84578f46a16666253053d3fa24d2524c73b406ffe3b82617ee6c0a2f833fe673  .github/copilot-instructions.md
 69a78c1c75cbf9ccf01f8a6c674950c30592fc402764c943c2c5caa9cc19ad6c  .github/pull_request_template.md
-cdf4c718a34f5b5f96ec6a578e4f43431ada120bd2677f422815ead49e4cc956  .github/workflows/ci.yml
+27ce3e6b501793e30511f52383bc2e895cc4202c86e0f1eeb9b9cb2205719bb8  .github/workflows/ci.yml
 a467d10af93febbcc94f5b6b00411a89bfaad91c7f30a38e56600bd495461a7b  AGENTS.md
 1bb68fdda092566160758ee3b4b2aac46a6f5d328974bffd75f772e0e217ac86  AI_DEVELOPMENT_CONSTRAINTS.md
 8e3f40ea0a02a2f4391efae138c9972276ee89c0c9d4260a3946983173deaf66  CLAUDE.md
-b8164b045d41adaf05eb0b0bbb43df8d4f9e249ef8b0806a47c3e822ded2bde4  README.md
-18907107e63426df432a9bd9099407170ef6b395a39418dd781b745e5c8c3a66  config/dependency-policy.json
+6f4e3155965e4e296051e5aff1f18b9823236b1bf1f9ec84be5b63153c562603  README.md
+2150545bcd93b0a0c36dd7422c4d57e9fd137009059c97d882ee63517cc299d3  config/dependency-policy.json
 ba36ca6b6045c5f322b9a6c4c7a45d9c5d583a414ae7e05b9ba7f9b96b2301ed  docs/AI_TOOL_SETUP.md
 17b8bf5730eeb2ea9869e0fa1bff22b630a9a4af211e3d48873d4ff2b39cf88b  docs/adr/ADR-0001-monorepo-layout-and-maven-aggregator.md
-1bec05fa210d95548f315d721a6a78380d27e91ba4d35069e319a71d28e507f5  docs/adr/ADR-0002-ci-branch-and-toolchain-baseline.md
-070a28617328893fb94a9120852a2882200a8168fd7e5f4c8453f9ac5900c1a6  docs/adr/ADR-0003-npm-workspaces.md
+5779fe5622b839a64771b96a8d8e2bc7de69574fbdd7c72235d4e95d9a573e1b  docs/adr/ADR-0002-ci-branch-and-toolchain-baseline.md
+26412a2147e5ab1623bc3545c36a70b158e0b14e7586a9b42d81fa4cf7dc47c5  docs/adr/ADR-0003-npm-workspaces.md
 fa3eac79883c49992d9dcfbf0565da1d266fb1515209427a72dffef690f322c3  docs/adr/ADR-0004-protocol-v1.1-conditional-baseline.md
 ea8703669d1c6eec5263e439e69edbcf7cb42448655ec1ad091bb4879d35b280  docs/adr/ADR-0005-schema-urn-id-and-two-layer-validation.md
 68f356048c618a073a2c6a321e592d390f6337e290e78fb9f26ff20aa77485ac  docs/migrations/batch-a-monorepo-migration.md
@@ -46,7 +46,7 @@ f139e73b78d44c9176e7372be7bb5a784805082d20de2246aaf3b286893fd0c0  docs/protocols
 8774368059f2d132a57bf39975939daf1e9dc4c1f889f2aff90f566961d3b23b  docs/protocols/schemas/template-manifest.schema.json
 01e23053b7870fbd76eba2e2280c82d32a807a42e4ee4ef0e82438cb0d4d0db2  docs/protocols/schemas/theme-definition.schema.json
 beec11cdc29975d9e55ed6d88e27aa2088e559f27355df4de174fd0de02c95ce  docs/protocols/schemas/widget-definition.schema.json
-44ceca9b2cfc37bce3cdc5573b18f3f8c907de36d66c9ec8bb10128899c0f182  docs/protocols/tests/README.md
+49ace0873c3bac634080aba3d7de48f33f0d6089d02399c746f328e50ca72ef6  docs/protocols/tests/README.md
 7efe8acf348c7c97945fc50daf7d1df8888ca672d52080220e7fc8e471d858f3  docs/protocols/tests/invalid/layout-definition/bad-layout-version.json
 708a237142bda123136ea033e4bae2f52975900a03f3a2db28f69a6d54d5cfbe  docs/protocols/tests/invalid/layout-definition/invalid-region-role.json
 f6793a435ede83188760ac651398e5f1df732114cc8c86c57ca87d2d37362c4e  docs/protocols/tests/invalid/layout-definition/missing-ssr-capability.json
@@ -83,9 +83,16 @@ c54ed324d232d41cb49a2b471b2da9a2f9063add46ae86b7038b8e10d148b68e  docs/protocols
 84812fbfe2e0ed96a397a8931da13063bf32c356ffdedddd946eefc842b78dda  docs/protocols/tests/valid/page-schema/style-overrides.json
 2bb7753cdb4c580191a556d1f43314ffddc279c1b96b0acbf4f81666335b701a  docs/protocols/tests/valid/template-manifest/section-content.json
 e5af3ae9904932493ee114414ae7d13b7c219b5c0937f06e94fbb6c6dd65cbb7  docs/protocols/tests/valid/template-manifest/section.json
+5bf417bfb438f430d15837a017e4df9380d38da751f4b5dbc7a086dcbc91e731  packages/protocol/schemas/layout-definition.schema.json
+040402ee61f9efc2f1797f146fa1f95f7bc8c9abdff3174039f812cc317de4c3  packages/protocol/schemas/page-schema.schema.json
+4ecd73e343602843af589b161845bca6d156171cb6f970b3eca8432ad207d5bf  packages/protocol/schemas/plugin-manifest.schema.json
+8774368059f2d132a57bf39975939daf1e9dc4c1f889f2aff90f566961d3b23b  packages/protocol/schemas/template-manifest.schema.json
+01e23053b7870fbd76eba2e2280c82d32a807a42e4ee4ef0e82438cb0d4d0db2  packages/protocol/schemas/theme-definition.schema.json
+beec11cdc29975d9e55ed6d88e27aa2088e559f27355df4de174fd0de02c95ce  packages/protocol/schemas/widget-definition.schema.json
 d09415551ecee705f58195638e568d18ea0e04d6c03555af4a4537b7fb68da08  scripts/check-stack.mjs
 28f44c51b14bb41d2026377707f072078d80808ad9d61bea0585330e33949df9  scripts/install-git-hooks.sh
 9984fa6ad6d35d2468011c4c278583e9bb4983d83be6bb3f5aabcef9c99b19b7  scripts/requirements.txt
-7231f38e41cea37a9d80b4a450a224e34a0148d3894211e6398dc3c6800725cf  scripts/run-local-checks.sh
+402b09d72708a92227faae8ba170c94289b80a028bf5341d637ad71f0df397c4  scripts/run-local-checks.sh
+dc8ba2b77783ba69ba34ab4a6825187ab60369a0b1fdfa798a94cdff21aa8c4d  scripts/sync-protocol-schemas.mjs
 68a3a07da178315fed762473d2ab88403464372e3b370ca62a5b235577dcf768  scripts/test_validate_protocols.py
 a6db8b5d6060ab67786df581362c14e65237811f0b020418516964c79abde8b2  scripts/validate_protocols.py

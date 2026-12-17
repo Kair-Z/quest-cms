@@ -40,4 +40,4 @@ python scripts/test_validate_protocols.py    # 校验器负向自测试（临时
 
 - JSON Schema 只负责结构、类型、必填项、节点组合和基础值约束。
 - `semantic-cases.md` 所列的 Semantic Validator 用例（全树唯一 ID、深度/数量限制、Registry 解析、Widget 版本兼容、`configSchema`、Widget `styleSchema`、Theme Token 白名单、URL/安全校验等）**尚未有可执行运行时代码，不得声称已通过**；这些用例将在 Page Service / 相关模块实现时通过真实测试验证。
-- `SHA256SUMS.txt` 的范围：仅覆盖协议与守卫资产（守卫配置、`docs/adr/`、`docs/migrations/`、`docs/protocols/` 含 `tests/manifest.json` 与全部夹具、`scripts/` 含自测脚本）；**不覆盖** `backend/server/**` Java 工程与 Maven 配置、根 `mvnw`、构建产物（`target/` 等）及运行数据，不代表整个仓库所有文件；范围头部注释同步写在该文件中。`SHA256SUMS.txt` 自身无法自包含哈希，因此不在清单条目内。
+- `SHA256SUMS.txt` 的范围：仅覆盖协议与守卫资产（守卫配置、`docs/adr/`、`docs/migrations/`、`docs/protocols/` 含 `tests/manifest.json` 与全部夹具、`packages/protocol/schemas/` 生成镜像、`scripts/` 含自测与同步脚本）；**不覆盖** `backend/server/**` Java/Maven 工程、`apps/**` 与 `packages/**` 业务/共享库代码（协议镜像除外）、根 `package.json`/`package-lock.json`/`pom.xml`/`mvnw`、构建产物及运行数据，不代表整个仓库所有文件；范围头部注释同步写在该文件中。`SHA256SUMS.txt` 自身无法自包含哈希，因此不在清单条目内。

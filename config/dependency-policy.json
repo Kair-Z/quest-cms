@@ -60,16 +60,41 @@
     }
   },
   "approvedDependencies": {
-    "public": [],
-    "admin": [],
-    "backend": []
+    "public": [
+      "@pinia/nuxt",
+      "eslint",
+      "nuxt",
+      "pinia",
+      "typescript",
+      "vue",
+      "vue-tsc"
+    ],
+    "admin": [
+      "@vitejs/plugin-vue",
+      "element-plus",
+      "eslint",
+      "pinia",
+      "typescript",
+      "vite",
+      "vue",
+      "vue-router",
+      "vue-tsc"
+    ],
+    "backend": [
+      "org.springframework.boot:spring-boot-starter",
+      "org.springframework.boot:spring-boot-starter-web",
+      "org.springframework.boot:spring-boot-starter-test",
+      "org.mybatis.spring.boot:mybatis-spring-boot-starter",
+      "com.mysql:mysql-connector-j",
+      "org.springframework.boot:spring-boot-starter-data-redis"
+    ]
   },
   "enforceApprovedList": false,
   "notes": [
-    "Run check-stack.mjs with an explicit --profile argument: foundation during Batch A/B, full from Batch C onward.",
+    "Run check-stack.mjs with an explicit --profile argument: foundation remains the Batch A/B partial guard; full is active from Batch C onward.",
     "Foundation profile passing is a partial guard only and never proves the full locked stack is verified.",
     "Full profile fails on any missing app manifest or missing required artifact; nothing is silently skipped.",
-    "After the real package manifests and pom.xml are established, review all direct dependencies and populate approvedDependencies.",
+    "Batch C populated approvedDependencies with the reviewed direct dependencies of the initialized workspaces and backend; keep enforceApprovedList=false until the owner approves enabling strict allowlisting.",
     "Set enforceApprovedList=true only after the baseline is complete; otherwise legitimate existing dependencies may be blocked.",
     "This policy checks declared dependencies, not transitive dependencies or runtime behavior."
   ]

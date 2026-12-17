@@ -22,9 +22,10 @@ jobs:
         with:
           node-version: '22'
       - run: python -m pip install -r scripts/requirements.txt
+      - run: node scripts/sync-protocol-schemas.mjs --check
       - run: python scripts/validate_protocols.py
       - run: python scripts/test_validate_protocols.py
-      - run: node scripts/check-stack.mjs --profile foundation
+      - run: node scripts/check-stack.mjs --profile full
 
   frontend:
     name: Frontend - ${{ matrix.app }}
@@ -38,30 +39,51 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Check project files
-        id: project
-        shell: bash
-        run: |
-          if [[ -f "apps/${{ matrix.app }}/package.json" ]]; then echo "exists=true" >> "$GITHUB_OUTPUT"; else echo "exists=false" >> "$GITHUB_OUTPUT"; fi
-      - name: Install dependencies
-        if: steps.project.outputs.exists == 'true'
-        working-directory: apps/${{ matrix.app }}
+          cache: npm
+      - name: Install workspace dependencies
         run: npm ci
       - name: Type check
-        if: steps.project.outputs.exists == 'true'
-        working-directory: apps/${{ matrix.app }}
-        run: npm run typecheck --if-present
+        run: npm run typecheck --workspace "@quest-cms/${{ matrix.app }}"
       - name: Lint
-        if: steps.project.outputs.exists == 'true'
-        working-directory: apps/${{ matrix.app }}
-        run: npm run lint --if-present
+        run: npm run lint --workspace "@quest-cms/${{ matrix.app }}"
       - name: Build
-        if: steps.project.outputs.exists == 'true'
-        working-directory: apps/${{ matrix.app }}
-        run: npm run build
-      - name: Report missing app
-        if: steps.project.outputs.exists != 'true'
-        run: echo 'Frontend project not scaffolded yet; checks skipped. Update workflow when its path is finalized.'
+        run: npm run build --workspace "@quest-cms/${{ matrix.app }}"
+
+  packages:
+    name: Packages - typecheck, lint, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install workspace dependencies
+        run: npm ci
+      - name: Type check shared packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run typecheck --workspace @quest-cms/shared
+          npm run typecheck --workspace @quest-cms/plugin-sdk
+          npm run typecheck --workspace @quest-cms/widget-sdk
+          npm run typecheck --workspace @quest-cms/protocol
+      - name: Lint shared packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run lint --workspace @quest-cms/shared
+          npm run lint --workspace @quest-cms/plugin-sdk
+          npm run lint --workspace @quest-cms/widget-sdk
+          npm run lint --workspace @quest-cms/protocol
+      - name: Build shared packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run build --workspace @quest-cms/shared
+          npm run build --workspace @quest-cms/plugin-sdk
+          npm run build --workspace @quest-cms/widget-sdk
+          npm run build --workspace @quest-cms/protocol
 
   backend:
     name: Backend - Maven verify
