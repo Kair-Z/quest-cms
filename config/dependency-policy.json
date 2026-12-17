@@ -2,31 +2,62 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "policyVersion": 1,
   "mode": "protected-stack",
-  "description": "Protect the approved framework stack and block known incompatible alternatives. Add project-specific packages to approvedDependencies after review.",
-  "apps": {
-    "public": {
-      "path": "apps/public-web",
-      "requiredDependencies": ["vue", "pinia"],
-      "requiredDevDependencies": ["nuxt", "typescript"],
-      "forbiddenDependencies": ["next", "react", "react-dom", "@angular/core", "vue-cli-service", "@vitejs/plugin-vue2"]
+  "description": "Protect the approved framework stack and block known incompatible alternatives. Checks are split into staged profiles: foundation (basis currently implemented) and full (complete locked stack after Batch C).",
+  "profiles": {
+    "foundation": {
+      "description": "Batch A/B foundation profile: verifies the Monorepo base, existing backend project structure, and pinned Java/Spring Boot versions. It deliberately does not require Web/MyBatis/MySQL/Redis or not-yet-created frontend projects.",
+      "requiredPaths": [
+        "pom.xml",
+        "mvnw",
+        ".mvn/wrapper/maven-wrapper.properties",
+        "backend/server/pom.xml",
+        "backend/server/src/main",
+        "backend/server/src/test"
+      ],
+      "mavenAggregator": {
+        "pom": "pom.xml",
+        "packaging": "pom",
+        "requiredModules": ["backend/server"]
+      },
+      "backend": {
+        "pom": "backend/server/pom.xml",
+        "javaVersion": "17",
+        "springBootVersion": "4.2.0"
+      },
+      "forbiddenArtifacts": [
+        {"groupId": "org.springframework.boot", "artifactId": "spring-boot-starter-data-jpa"},
+        {"groupId": "org.hibernate.orm", "artifactId": "hibernate-core"}
+      ]
     },
-    "admin": {
-      "path": "apps/admin-web",
-      "requiredDependencies": ["vue", "element-plus", "pinia", "vue-router"],
-      "requiredDevDependencies": ["vite", "typescript"],
-      "forbiddenDependencies": ["next", "react", "react-dom", "@angular/core", "ant-design-vue", "naive-ui", "@arco-design/web-vue", "nuxt"]
+    "full": {
+      "description": "Batch C+ full locked-stack profile: every declared app and backend requirement must exist and be checked. Missing projects or dependencies are errors and are never skipped.",
+      "extends": "foundation",
+      "apps": {
+        "public": {
+          "path": "apps/public-web",
+          "requiredDependencies": ["vue", "pinia"],
+          "requiredDevDependencies": ["nuxt", "typescript"],
+          "requiredDependencyMajors": {"vue": 3, "nuxt": 4},
+          "forbiddenDependencies": ["next", "react", "react-dom", "@angular/core", "vue-cli-service", "@vitejs/plugin-vue2"]
+        },
+        "admin": {
+          "path": "apps/admin-web",
+          "requiredDependencies": ["vue", "element-plus", "pinia", "vue-router"],
+          "requiredDevDependencies": ["vite", "typescript"],
+          "requiredDependencyMajors": {"vue": 3},
+          "forbiddenDependencies": ["next", "react", "react-dom", "@angular/core", "ant-design-vue", "naive-ui", "@arco-design/web-vue", "nuxt"]
+        }
+      },
+      "backend": {
+        "pom": "backend/server/pom.xml",
+        "requiredArtifacts": [
+          {"groupId": "org.springframework.boot", "artifactId": "spring-boot-starter-web"},
+          {"groupId": "org.mybatis.spring.boot", "artifactId": "mybatis-spring-boot-starter"},
+          {"groupId": "com.mysql", "artifactId": "mysql-connector-j"},
+          {"groupId": "org.springframework.boot", "artifactId": "spring-boot-starter-data-redis"}
+        ]
+      }
     }
-  },
-  "backend": {
-    "pom": "backend/pom.xml",
-    "requiredArtifacts": [
-      {"groupId": "org.springframework.boot", "artifactId": "spring-boot-starter-web"},
-      {"groupId": "org.mybatis.spring.boot", "artifactId": "mybatis-spring-boot-starter"}
-    ],
-    "forbiddenArtifacts": [
-      {"groupId": "org.springframework.boot", "artifactId": "spring-boot-starter-data-jpa"},
-      {"groupId": "org.hibernate.orm", "artifactId": "hibernate-core"}
-    ]
   },
   "approvedDependencies": {
     "public": [],
@@ -35,7 +66,9 @@
   },
   "enforceApprovedList": false,
   "notes": [
-    "The initial policy checks protected stack requirements and known forbidden alternatives.",
+    "Run check-stack.mjs with an explicit --profile argument: foundation during Batch A/B, full from Batch C onward.",
+    "Foundation profile passing is a partial guard only and never proves the full locked stack is verified.",
+    "Full profile fails on any missing app manifest or missing required artifact; nothing is silently skipped.",
     "After the real package manifests and pom.xml are established, review all direct dependencies and populate approvedDependencies.",
     "Set enforceApprovedList=true only after the baseline is complete; otherwise legitimate existing dependencies may be blocked.",
     "This policy checks declared dependencies, not transitive dependencies or runtime behavior."

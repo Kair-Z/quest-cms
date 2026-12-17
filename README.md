@@ -2,28 +2,34 @@
 
 本包提供 AI 项目规则入口、常见 AI 工具适配、Git Hook、GitHub Actions、协议校验脚本、技术栈依赖策略和接入说明。它是约束与检查的起点，不代替真实集成测试、安全测试或人工架构评审。
 
-## 1. 目标 Monorepo 结构
+## 1. Monorepo 结构
 
-默认配置假设：
+当前已落地（批次 A）：
 
 ```text
 repo/
 ├── AGENTS.md
 ├── CLAUDE.md
 ├── AI_DEVELOPMENT_CONSTRAINTS.md
+├── README.md
+├── pom.xml               # Maven 聚合 POM（仅 modules）
+├── mvnw / mvnw.cmd / .mvn/
 ├── config/dependency-policy.json
-├── docs/protocols/
-│   ├── *.md
-│   ├── schemas/*.schema.json
-│   └── examples/*.json
-├── apps/
-│   ├── public-web/   # Nuxt 4
-│   └── admin-web/    # Vue 3 + Vite + Element Plus
-├── backend/          # Spring Boot + Maven
+├── docs/
+│   ├── adr/              # 架构决策记录
+│   ├── migrations/       # 工程迁移记录
+│   └── protocols/
+│       ├── *.md
+│       ├── schemas/*.schema.json
+│       └── examples/*.json
 ├── scripts/
 ├── .githooks/
 └── .github/workflows/ci.yml
 ```
+
+已迁移的后端工程位于 `backend/server/`（Spring Boot + Maven，保持 Java 17 与现有 Spring Boot 版本）。
+
+后续批次（批次 C）计划创建：`apps/public-web`（Nuxt 4）、`apps/admin-web`（Vue 3 + Vite + Element Plus）、`packages/{shared,plugin-sdk,widget-sdk,protocol}`，前端统一采用 npm Workspaces（根 `package.json` + 根 `package-lock.json`）。
 
 如果真实目录不同，先修改 `config/dependency-policy.json`、`.github/workflows/ci.yml` 和 `scripts/run-local-checks.sh` 中的路径，不要为了适配脚本盲目重排现有项目。
 
@@ -33,9 +39,9 @@ repo/
 
 将本包内容合并到 CMS 仓库根目录。协议文件已放在 `docs/protocols/`。若仓库已有同名文件，先比较差异，不要直接覆盖已有定制内容。
 
-### B. 调整路径与依赖管理器
+### B. 路径与依赖管理器
 
-当前脚本默认两个前端应用分别位于 `apps/public-web`、`apps/admin-web`，且各自有 `package-lock.json`，后端位于 `backend/` 并使用 Maven。若你采用 pnpm/yarn workspace、根目录统一 lockfile 或其他路径，必须同步修改 workflow 和本地脚本。不要混用多个包管理器的锁文件。
+后端 Spring Boot 工程位于 `backend/server/`，根目录 `pom.xml` 为 Maven 聚合 POM，根目录 `mvnw` 是唯一 Maven Wrapper；本地与 CI 均从根目录执行 `./mvnw -B verify`。前端工程在批次 C 创建后统一使用根目录 npm Workspaces 与唯一 `package-lock.json`；不要混用多个包管理器的锁文件。
 
 ### C. 启用 Git Hook
 
@@ -45,26 +51,33 @@ repo/
 bash scripts/install-git-hooks.sh
 ```
 
-提交前执行协议和技术栈检查；推送前执行可用的完整本地检查。Git Hook 可被开发者本地绕过，因此不能代替 GitHub Actions。
+提交前执行协议和基础技术栈检查（`scripts/run-local-checks.sh --guard-only`，调用 `check-stack.mjs --profile foundation`）；推送前执行可用的本地构建与测试检查（`scripts/run-local-checks.sh --skip-guard`）。Hook 不会自动联网安装 Python 依赖，缺失时请先手动执行 `python -m pip install -r scripts/requirements.txt`。Git Hook 可被开发者本地绕过，因此不能代替 GitHub Actions。
 
 ### D. 本地运行检查
 
 ```bash
-python -m pip install -r scripts/requirements.txt
+python -m pip install -r scripts/requirements.txt   # 首次或依赖缺失时手动执行一次
 python scripts/validate_protocols.py
-node scripts/check-stack.mjs
+node scripts/check-stack.mjs --profile foundation   # 批次 A/B 基础守卫
+node scripts/check-stack.mjs --profile full         # 批次 C 完整锁定技术栈守卫（当前预期未满足）
 bash scripts/run-local-checks.sh
 ```
 
+`check-stack.mjs` 必须显式指定 `--profile foundation|full`：
+- `foundation`：检查根 Maven 聚合 POM、`backend/server/pom.xml`、Java 17 配置、当前 Spring Boot 版本、根 Maven Wrapper 与现有后端基础结构；不要求尚未加入的 Web/MyBatis/MySQL/Redis 依赖，也不会将前端工程视为已通过。
+- `full`：严格要求 Public/Admin 工程与锁定依赖（Nuxt 4、Vue 3、Vite、Element Plus、Web/MyBatis、MySQL、Redis）；任何缺失都是错误，不静默跳过。批次 C 完成前该 Profile 预期失败。
+
+`run-local-checks.sh` 支持 `--guard-only`（仅协议/基础策略）与 `--skip-guard`（跳过协议/策略）；脚本会自动探测 `python3`、`python`、`py -3`。
+
 ### E. 启用 GitHub Actions
 
-将 `.github/workflows/ci.yml` 一并提交到 GitHub。创建 Pull Request 后检查 Actions 是否运行。首次接入时，尚未创建的 app/backend 会显示 skipped，而不是被误报为通过；项目骨架落地后，应移除相应跳过逻辑，确保必须执行。
+GitHub Actions 监听 `master` 分支；当前阶段守卫 job 使用 `--profile foundation`。批次 A 阶段 `apps/public-web`、`apps/admin-web` 尚未创建，Frontend 检查会显示 skipped，待批次 C 脚手架落地后移除跳过逻辑并改为必须执行；同时将 CI 守卫切换到 `--profile full`。`foundation` 通过只代表基础工程守卫通过，不代表完整锁定技术栈已验证。
 
 ### F. 配置分支保护
 
 GitHub 仓库 → Settings → Rules → Rulesets（或 Branches → Branch protection rules）：
 
-- 对 `main` 要求通过 Pull Request 合并。
+- 对 `master` 要求通过 Pull Request 合并。
 - 要求 `Protocol and stack policy`、两个 Frontend 检查和 Backend 检查通过。
 - 禁止强制推送和删除主分支。
 - 建议要求至少一名人工 Review；协议、权限、插件执行环境和数据库核心变更必须人工审核。

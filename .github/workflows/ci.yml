@@ -2,9 +2,9 @@ name: CMS Guardrails CI
 
 on:
   pull_request:
-    branches: [main, develop]
+    branches: [master]
   push:
-    branches: [main, develop]
+    branches: [master]
 
 permissions:
   contents: read
@@ -23,7 +23,7 @@ jobs:
           node-version: '22'
       - run: python -m pip install -r scripts/requirements.txt
       - run: python scripts/validate_protocols.py
-      - run: node scripts/check-stack.mjs
+      - run: node scripts/check-stack.mjs --profile foundation
 
   frontend:
     name: Frontend - ${{ matrix.app }}
@@ -70,11 +70,14 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '17'
           cache: maven
       - name: Build and test
         shell: bash
         run: |
-          if [[ -x backend/mvnw ]]; then cd backend && ./mvnw -B verify
-          elif [[ -f backend/pom.xml ]]; then cd backend && mvn -B verify
-          else echo 'Backend Maven project not scaffolded; checks skipped.'; fi
+          if [[ -f pom.xml && -f mvnw ]]; then
+            bash ./mvnw -B verify
+          else
+            echo 'Root Maven aggregator POM or wrapper not found.' >&2
+            exit 1
+          fi
