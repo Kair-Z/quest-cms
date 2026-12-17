@@ -1,0 +1,36 @@
+{
+  "id": "latest-posts",
+  "widgetVersion": "1.0.0",
+  "componentEntry": "./dist/widgets/latest-posts.js",
+  "name": "Latest Posts",
+  "category": "blog",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20
+      }
+    }
+  },
+  "defaultConfig": {
+    "limit": 5
+  },
+  "configVersion": 1,
+  "capabilities": {
+    "repeatable": true,
+    "nestable": false,
+    "responsive": true,
+    "ssrMode": "client-only-optional",
+    "editorPreview": true
+  },
+  "compatibility": {
+    "supportedConfigVersions": [
+      1
+    ],
+    "supportedWidgetVersions": [
+      "1.0.0"
+    ]
+  }
+}

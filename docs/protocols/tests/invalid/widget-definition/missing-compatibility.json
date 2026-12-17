@@ -1,0 +1,21 @@
+{
+  "id": "latest-posts",
+  "widgetVersion": "1.0.0",
+  "componentEntry": "./dist/widgets/latest-posts.js",
+  "name": "Latest Posts",
+  "category": "blog",
+  "configSchema": {
+    "type": "object"
+  },
+  "defaultConfig": {
+    "limit": 5
+  },
+  "configVersion": 1,
+  "capabilities": {
+    "repeatable": true,
+    "nestable": false,
+    "responsive": true,
+    "ssrMode": "ssr",
+    "editorPreview": true
+  }
+}

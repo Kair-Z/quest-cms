@@ -1,6 +1,6 @@
 # Cross-Plugin Contracts（跨插件通信最小协议）
 
-> 版本：v1.0  | 状态：v1.1 协议集配套规范  | 适用：Plugin Runtime、Feature、Layout、Widget、Theme、Integration
+> 版本：v1.0  | 状态：P0 条件性实现基线（v1.1 协议集配套规范，未最终冻结）  | 适用：Plugin Runtime、Feature、Layout、Widget、Theme、Integration
 
 ## 1. 目标与边界
 

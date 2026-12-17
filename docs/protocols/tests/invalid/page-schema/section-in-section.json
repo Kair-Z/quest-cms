@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.1",
+  "root": {
+    "id": "root_neg_01",
+    "type": "page-root",
+    "config": {
+      "pageType": "home"
+    },
+    "children": [
+      {
+        "id": "section_outer",
+        "type": "section",
+        "config": {},
+        "children": [
+          {
+            "id": "section_inner",
+            "type": "section",
+            "config": {},
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

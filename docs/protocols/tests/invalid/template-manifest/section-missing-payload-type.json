@@ -1,0 +1,15 @@
+{
+  "templateSchemaVersion": "1.1",
+  "id": "com.personal.template.section-hero",
+  "name": "Hero Section Template",
+  "version": "1.0.0",
+  "templateType": "section",
+  "pageSchemaVersion": "1.1",
+  "dependencies": {
+    "plugins": [],
+    "widgets": [],
+    "themes": [],
+    "layouts": []
+  },
+  "entry": "./schema/section.json"
+}

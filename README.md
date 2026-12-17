@@ -110,6 +110,8 @@ GitHub 仓库 → Settings → Rules → Rulesets（或 Branches → Branch prot
 
 ## 5. 验证边界
 
-本包能检查：JSON Schema 自身有效性、示例 JSON 与 Schema 匹配、Markdown JSON 代码块可解析、核心依赖存在及部分禁用依赖、构建/测试命令（在项目脚手架存在时）。
+本包能检查：JSON Schema 自身有效性、示例 JSON 与 Schema 匹配、清单驱动的正反例夹具（预期错误路径/关键字）、Markdown JSON 代码块可解析、核心依赖存在及部分禁用依赖、构建/测试命令（在项目脚手架存在时）。
 
-本包不能仅靠静态脚本证明：插件沙箱安全、权限无绕过、SSR/Hydration 正确、Layout 只渲染一次 CorePageOutlet、运行时 Registry 完整、业务行为正确。上述内容必须通过代码级测试、集成测试和人工安全评审验证。
+`SHA256SUMS.txt` 的校验范围仅覆盖**协议与守卫资产**（守卫配置、`docs/adr/`、`docs/migrations/`、`docs/protocols/` 含 `tests/manifest.json` 与全部测试夹具、`scripts/` 含校验器自测）；**不覆盖** `backend/server/**` 的 Java/Maven 工程、根 `mvnw`、构建产物、IDE/Git 元数据或运行数据；范围说明同时写在该文件头部注释中。`SHA256SUMS.txt` 自身无法包含自哈希，故不在清单条目内；该清单不代表覆盖整个仓库所有文件。
+
+本包不能仅靠静态脚本证明：插件沙箱安全、权限无绕过、SSR/Hydration 正确、Layout 只渲染一次 CorePageOutlet、运行时 Registry 完整、Semantic Validator 运行时安全、Renderer CSS 执行边界或业务行为正确。上述内容必须通过代码级测试、集成测试和人工安全评审验证。

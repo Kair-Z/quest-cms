@@ -1,6 +1,6 @@
 # CMS Protocol Revision v1.1
 
-本压缩包是插件化个人网站 CMS 的协议联动修订稿。状态：**待最终交叉评审与冻结**，不是已完成真实 Nuxt/Spring Boot 集成测试的实现承诺。
+本压缩包是插件化个人网站 CMS 的协议联动修订稿。当前状态：**P0 条件性实现基线（未最终冻结）**（见 `docs/adr/ADR-0004-protocol-v1.1-conditional-baseline.md`）。它作为当前 P0 实现的架构职责与字段语义基线，不是已完成真实 Nuxt/Spring Boot 集成测试的实现承诺，也不等于最终冻结。
 
 ## 文档
 
@@ -16,9 +16,9 @@
 
 ## JSON Schemas
 
-`schemas/` 包含 Plugin Manifest、Page Schema、Widget Definition、Layout Definition、Theme Definition、Template Manifest 的 JSON Schema。Schema 是协议校验起点；仍需用真实样例执行正反例测试，并在 CI 中固定 Draft 2020-12 校验器。
+`schemas/` 包含 Plugin Manifest、Page Schema、Widget Definition、Layout Definition、Theme Definition、Template Manifest 的 JSON Schema。Schema 是协议校验起点；`scripts/validate_protocols.py` 已在 CI 中固定 Draft 2020-12 校验器，并执行正例与反例夹具验证。语义校验（全树唯一 ID、深度/数量、Registry 兼容、configSchema、Token 白名单等）由后续代码级 Semantic Validator 负责，见 `tests/semantic-cases.md`。
 
-## 关键冻结决策
+## 关键架构决策
 
 - Template 是数据资产，不是 `kind: template` 插件。
 - 插件信任等级由平台判定，Manifest 不得自报信任或授权结果。
@@ -31,6 +31,10 @@
 
 ## 状态说明
 
-文件中的协议定义已做静态一致性修订和 Schema 语法校验；尚未完成：真实 Nuxt 4 构建验证、Spring Boot 插件运行时集成测试、全部 JSON 示例正反例验证、威胁建模和最终人工冻结评审。
+当前 v1.1 协议集按 ADR-0004 作为 **P0 条件性实现基线**：
 
-> 注意：JSON Schema 的 `$id` 使用 `https://cms.example/schemas/...` 作为示例命名空间。正式实现前应替换为项目实际控制的稳定 Schema URI，并保持版本不可变。
+- 已完成：静态一致性修订；6 个 JSON Schema 通过 Draft 2020-12 自身校验；6 个示例与正/反例夹具校验（`VALIDATION_REPORT.md`）；Schema `$id` 统一为项目自控 URN（ADR-0005）；Page Schema 双层校验职责与 Layout/Template/Widget 文档一致性修订。
+- 尚未完成：真实 Nuxt 4 构建与 SSR/Hydration 原型验证、Spring Boot 插件运行时集成测试、Semantic Validator 及其负例测试（待 Page Service/相关模块实现）、威胁建模和最终人工冻结评审。
+- 最终冻结前必须完成：Core 六协议联动评审、`Protocol_Consistency_and_Migration_v1.1.md` §6 验收清单、`Frontend_Runtime_Architecture_v1.0.md` §12 原型验证、Semantic Validator 用例落地、负责人最终冻结批准。
+
+> 说明：JSON Schema 的 `$id` 已采用项目自控 URN 命名空间 `urn:quest-cms:schema:<name>:1.1`（ADR-0005）；不依赖未购买域名，且每个已发布版本的 `$id` 不可变。

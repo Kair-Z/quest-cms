@@ -1,0 +1,18 @@
+{
+  "id": "minimal",
+  "themeVersion": "1.0.0",
+  "name": "Minimal Theme",
+  "tokens": {
+    "color": {
+      "bg": "#ffffff"
+    }
+  },
+  "componentPresets": [
+    {
+      "presetId": "compact",
+      "tokens": {
+        "spacing": "sm"
+      }
+    }
+  ]
+}

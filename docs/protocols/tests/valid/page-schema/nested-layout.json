@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "1.1",
+  "root": {
+    "id": "root_nested_valid_01",
+    "type": "page-root",
+    "config": {
+      "pageType": "landing"
+    },
+    "style": {
+      "tokens": {
+        "background": "surface"
+      },
+      "overrides": {
+        "density": "compact"
+      }
+    },
+    "responsive": {
+      "mobile": {},
+      "tablet": {},
+      "desktop": {}
+    },
+    "children": [
+      {
+        "id": "section_nested_valid_01",
+        "type": "section",
+        "config": {
+          "containerWidth": "wide",
+          "verticalSpacing": "large"
+        },
+        "style": {
+          "tokens": {
+            "background": "surface",
+            "radius": 12
+          },
+          "overrides": {
+            "spacing": "normal"
+          }
+        },
+        "responsive": {
+          "mobile": {
+            "columns": 1
+          },
+          "tablet": {
+            "columns": 2
+          }
+        },
+        "children": [
+          {
+            "id": "grid_nested_valid_01",
+            "type": "grid",
+            "config": {
+              "columns": 12
+            },
+            "children": [
+              {
+                "id": "flex_nested_valid_01",
+                "type": "flex",
+                "config": {
+                  "direction": "row",
+                  "wrap": true
+                },
+                "style": {
+                  "tokens": {
+                    "gap": "medium"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "columns_nested_valid_01",
+                    "type": "columns",
+                    "config": {
+                      "count": 2
+                    },
+                    "responsive": {
+                      "mobile": {
+                        "count": 1
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "widget_nested_valid_01",
+                        "type": "widget",
+                        "widgetRef": {
+                          "pluginId": "com.example.blog",
+                          "widgetId": "latest-posts",
+                          "pluginVersion": "1.2.0",
+                          "widgetVersion": "1.0.0",
+                          "configVersion": 1
+                        },
+                        "config": {
+                          "title": "Latest posts",
+                          "limit": 5
+                        },
+                        "style": {
+                          "tokens": {
+                            "spacing": "compact"
+                          },
+                          "overrides": {
+                            "density": "condensed"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "spacer_nested_valid_01",
+                    "type": "spacer",
+                    "config": {
+                      "size": "large"
+                    },
+                    "style": {
+                      "tokens": {
+                        "spacing": "large"
+                      }
+                    },
+                    "responsive": {
+                      "mobile": {
+                        "size": "small"
+                      }
+                    }
+                  },
+                  {
+                    "id": "divider_nested_valid_01",
+                    "type": "divider",
+                    "config": {
+                      "thickness": 1
+                    },
+                    "style": {
+                      "tokens": {
+                        "borderColor": "border"
+                      }
+                    },
+                    "responsive": {
+                      "desktop": {
+                        "thickness": 2
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

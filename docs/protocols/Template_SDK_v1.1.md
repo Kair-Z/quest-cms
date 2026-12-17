@@ -1,7 +1,7 @@
 # Template SDK（页面模板协议）设计规范
 
 > 版本：v1.1（基于 v1.0 修订）  
-> 状态：架构基线 / 待 v1.1 交叉验收冻结  
+> 状态：P0 条件性实现基线（架构基线；待 v1.1 交叉验收冻结）
 > 依赖：Core Plugin Protocol v1.1、Page Schema v1.1  
 > 适用范围：Page Template、Section Template、Site Template 的定义、安装、应用和版本管理
 
@@ -386,7 +386,7 @@ P1：
 # v1.1 统一协议修订（规范性补充；优先级高于本文旧版冲突表述）
 
 > 修订版本：v1.1  
-> 状态：Cross-Document Revision / 待最终验收冻结  
+> 状态：P0 条件性实现基线修订 / 待最终验收冻结
 > 生效规则：本节及其引用的《Cross-Plugin Contracts v1.0》与《Protocol Consistency & Migration v1.1》优先于本文 v1.0 中冲突的示例、字段说明和 P0/P1 划分。旧版内容保留用于追溯，不再作为冲突部分的实现依据。
 
 ## A. 版本与规范效力
@@ -415,6 +415,7 @@ Template 包使用 `template.json`，由 Template Registry 解析；不进入 Pl
   "category": "portfolio",
   "pageType": "home",
   "pageSchemaVersion": "1.1",
+  "payloadType": "page-schema",
   "dependencies": {
     "plugins": [{ "pluginId": "com.example.project", "versionRange": "^1.0.0", "optional": false }],
     "widgets": [{ "pluginId": "com.example.blog", "widgetId": "latest-posts", "widgetVersionRange": "^1.0.0", "optional": false }],
@@ -427,7 +428,15 @@ Template 包使用 `template.json`，由 Template Registry 解析；不进入 Pl
 }
 ```
 
-Page Template 的 `entry` 必须是完整 Page Schema；Section Template 的 `entry` 必须是 Page Schema 允许的 Section 子树或明确声明的 Section 内容片段，`payloadType` 必须标识其类型；Site Template P1 才可使用多页面清单。所有资源路径必须为包内相对路径。
+Page Template 的 `entry` 必须是完整 Page Schema，`payloadType` 必填且固定为 `page-schema`；Section Template 的 `entry` 必须是 Page Schema 允许的 Section 子树或明确声明的 Section 内容片段，`payloadType` 必填且只能为 `section-node` 或 `section-content`；Site Template 保留 `templateType: "site"` 的未来扩展能力，但 P0 阶段不允许安装和应用，由 Template Registry/平台校验拒绝。所有资源路径必须为包内相对路径。
+
+| templateType | P0 状态 | payloadType | entry 内容 |
+|---|---|---|---|
+| `page` | 启用 | 必填，固定 `page-schema` | 完整 Page Schema |
+| `section` | 启用 | 必填，`section-node` 或 `section-content` | Section 子树，或显式声明的 Section 内容片段 |
+| `site` | P1 预留；P0 禁止安装与应用 | 预留（由 P1 定义） | 多页面清单（P1） |
+
+Template Manifest Schema 对 `page` 与 `section` 执行上述条件必填和取值约束；`site` 保留在 `templateType` 枚举中仅作为未来扩展位，不代表 P0 可用。
 
 ### B.3 资源依赖引用
 

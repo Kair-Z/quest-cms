@@ -1,0 +1,14 @@
+{
+  "id": "minimal",
+  "themeVersion": "1.0.0",
+  "name": "Minimal Theme",
+  "tokens": {
+    "color": {
+      "bg": "#ffffff",
+      "fg": "#171717"
+    },
+    "customGroup": {
+      "accent": "#000000"
+    }
+  }
+}

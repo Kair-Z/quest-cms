@@ -1,0 +1,39 @@
+{
+  "manifestVersion": "1.1",
+  "id": "com.example.blog",
+  "name": "Blog",
+  "description": "Blog feature plugin",
+  "version": "latest",
+  "kind": "feature",
+  "publisher": {
+    "id": "com.example",
+    "name": "Example"
+  },
+  "compatibility": {
+    "core": ">=1.1.0 <2.0.0",
+    "pluginApi": "^1.1.0"
+  },
+  "runtime": {
+    "admin": "browser-build",
+    "public": "nuxt-build"
+  },
+  "entry": {
+    "admin": "./dist/admin-entry.js",
+    "public": "./dist/public-entry.js"
+  },
+  "dependencies": {
+    "plugins": []
+  },
+  "permissions": [
+    "content.read",
+    "widget.register"
+  ],
+  "contributes": {
+    "widgets": [
+      {
+        "id": "latest-posts",
+        "definition": "./widgets/latest-posts.json"
+      }
+    ]
+  }
+}

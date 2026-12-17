@@ -23,6 +23,7 @@ jobs:
           node-version: '22'
       - run: python -m pip install -r scripts/requirements.txt
       - run: python scripts/validate_protocols.py
+      - run: python scripts/test_validate_protocols.py
       - run: node scripts/check-stack.mjs --profile foundation
 
   frontend:

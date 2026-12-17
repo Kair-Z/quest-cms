@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.1",
+  "root": {
+    "id": "root_neg_11",
+    "type": "page-root",
+    "config": {
+      "pageType": "home"
+    },
+    "children": [
+      {
+        "id": "section_neg",
+        "type": "section",
+        "config": {},
+        "style": {
+          "overrides": {
+            "#hero": {
+              "color": "red"
+            }
+          }
+        },
+        "children": []
+      }
+    ]
+  }
+}

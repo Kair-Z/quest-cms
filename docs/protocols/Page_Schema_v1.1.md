@@ -1,7 +1,7 @@
 # Page Schema（页面结构协议）设计规范
 
 > 版本：v1.1（基于 v1.0 修订）  
-> 状态：架构基线 / 待 v1.1 交叉验收冻结  
+> 状态：P0 条件性实现基线（架构基线；待 v1.1 交叉验收冻结）
 > 依赖：Core Plugin Protocol v1.1、Layout SDK v1.1、Widget SDK v1.1  
 > 适用范围：页面结构持久化、编辑、校验、渲染、发布和版本迁移
 
@@ -433,7 +433,7 @@ P1：
 # v1.1 统一协议修订（规范性补充；优先级高于本文旧版冲突表述）
 
 > 修订版本：v1.1  
-> 状态：Cross-Document Revision / 待最终验收冻结  
+> 状态：P0 条件性实现基线修订 / 待最终验收冻结
 > 生效规则：本节及其引用的《Cross-Plugin Contracts v1.0》与《Protocol Consistency & Migration v1.1》优先于本文 v1.0 中冲突的示例、字段说明和 P0/P1 划分。旧版内容保留用于追溯，不再作为冲突部分的实现依据。
 
 ## A. 版本与规范效力
@@ -478,7 +478,7 @@ interface ResponsiveConfig { mobile?: JsonValue; tablet?: JsonValue; desktop?: J
 interface StyleConfig { tokens?: Record<string,string|number>; overrides?: Record<string,JsonValue> }
 ```
 
-`PageRootNode` 不保存 Page ID、Slug、状态或数据库时间戳。页面元数据（ID、slug、status、title、revision、timestamps）唯一归 Page Service 管理。Page Schema 快照只保存渲染所需的页面内容与可选 `pageType` 描述；若导出文件需要展示元信息，放在导出包的非权威 `exportMetadata` 中。
+`PageRootNode` 不保存 Page ID、Slug、状态或数据库时间戳。页面元数据（ID、slug、status、title、revision、timestamps）唯一归 Page Service 管理。Page Schema 快照只保存渲染所需的页面内容，并在 `root.config.pageType` 中保存必填字符串作为页面类型形状；Schema 不设置 `pageType` 枚举，合法值由 Core 注册机制（Page Service 校验）确定。若导出文件需要展示元信息，放在导出包的非权威 `exportMetadata` 中。
 
 ### B.2 父子关系矩阵
 
@@ -491,12 +491,15 @@ interface StyleConfig { tokens?: Record<string,string|number>; overrides?: Recor
 
 禁止 PageRoot 下直接放 Widget；禁止 Section 嵌套 Section；禁止 Spacer、Divider、Widget 持有 children。最大深度和节点数量由 Core Schema Validator 统一配置，P0 默认最大深度 12、最大节点数 500（部署可收紧，不得由页面数据放宽）。
 
+Schema 第一层以 `layoutNode` 联合（Container / Grid / Flex / Columns / Spacer / Divider / Widget，不含 Section）约束 Section 与容器节点的 children，因此 Section 嵌套 Section、Container/Grid/Flex/Columns 内嵌 Section 会在 JSON Schema 阶段被拒绝；Semantic Validator 仍需复核父子矩阵与树级规则。
+
 ### B.3 Config / Style / Responsive
 
 - `config` 是组件功能参数，必须通过该节点 Config Schema 校验。
-- `style` 是实例视觉覆盖，只允许 SDK 公布的 Token 和有限白名单值；禁止任意 CSS 字符串、选择器、URL、脚本。
+- `style` 是实例视觉覆盖，只允许 SDK 公布的 Token 和有限白名单值；禁止任意 CSS 字符串、选择器、URL、脚本。`style` 顶层仅允许 `tokens` 与 `overrides`；`tokens` 的键必须符合 Token 键名格式，值为字符串或数字；`overrides` 为符合键名格式的键到 JSON 值的映射。以上结构由 JSON Schema 约束，Token 白名单与值安全由 Semantic Validator 校验。
 - `responsive` 只允许 `mobile`、`tablet`、`desktop` 三个键；断点统一为 Mobile `<768px`、Tablet `768–1023px`、Desktop `>=1024px`。
 - 未提供的断点值按 Desktop → Tablet → Mobile 的明确继承策略：当前断点缺失时向较大断点回退，再回退到基础 `config/style`。不得由各 Widget 自行解释断点名称。
+- 双层校验分工：JSON Schema 负责字段结构、数据类型、必填项、允许的节点组合和基础值约束；Semantic Validator 负责全树节点 ID 唯一性、最大深度/节点数、Registry 引用与版本兼容、Widget `configSchema`、Theme Token 白名单、URL/可执行内容安全校验及未知节点隔离。
 
 ### B.4 未知字段和未知节点
 
@@ -523,7 +526,7 @@ Section Template 必须调用 Page Service 的 `insertTemplateSection` 命令：
 
 ## E. P0 / P1 与红线补充
 
-P0：完整节点类型和父子矩阵；Schema JSON Schema；字段白名单；深度/数量限制；三层 Widget 版本字段；Page Service 权威元数据；不可变 Revision；乐观锁；模板插入服务端事务。
+P0：完整节点类型和父子矩阵；Schema JSON Schema；字段白名单；深度/数量限制；三层 Widget 版本字段；Page Service 权威元数据；不可变 Revision；乐观锁；模板插入服务端事务；JSON Schema 结构校验 + Semantic Validator 语义/安全校验双层架构。
 
 P1：Schema Diff UI；更多节点类型；页面级 Layout/Theme；页面协同编辑；跨版本自动合并。
 

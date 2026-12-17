@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.1",
+  "root": {
+    "id": "root_neg_04",
+    "type": "page-root",
+    "config": {
+      "pageType": "home"
+    },
+    "children": [
+      {
+        "id": "section_neg",
+        "type": "section",
+        "config": {},
+        "children": [
+          {
+            "id": "widget_neg",
+            "type": "widget",
+            "widgetRef": {
+              "pluginId": "com.example.blog",
+              "widgetId": "latest-posts",
+              "pluginVersion": "1.2.0",
+              "widgetVersion": "1.0.0",
+              "configVersion": 1
+            },
+            "config": {},
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

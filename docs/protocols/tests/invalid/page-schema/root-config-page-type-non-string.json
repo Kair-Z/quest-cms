@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.1",
+  "root": {
+    "id": "root_neg_07",
+    "type": "page-root",
+    "config": {
+      "pageType": 123
+    },
+    "children": []
+  }
+}

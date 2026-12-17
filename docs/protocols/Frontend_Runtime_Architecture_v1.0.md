@@ -1,7 +1,7 @@
 # Frontend Runtime Architecture（前端运行时架构）
 
 > 文档版本：v1.0  
-> 状态：协议修订稿 / 待技术原型验证  
+> 状态：P0 条件性实现基线（协议修订稿；待技术原型验证，未最终冻结）
 > 适用项目：插件化个人网站 CMS  
 > 依赖：Core Plugin Protocol v1.1、Page Schema v1.1、Widget SDK v1.1、Layout SDK v1.1、Theme SDK v1.1、Template SDK v1.1
 

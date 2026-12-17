@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://cms.example/schemas/template-manifest-1.1.json",
+  "$id": "urn:quest-cms:schema:template-manifest:1.1",
   "title": "CMS Template Manifest v1.1",
   "type": "object",
   "additionalProperties": false,
@@ -199,6 +199,25 @@
       "if": {
         "properties": {
           "templateType": {
+            "const": "page"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "payloadType"
+        ],
+        "properties": {
+          "payloadType": {
+            "const": "page-schema"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "templateType": {
             "const": "section"
           }
         }
@@ -206,7 +225,15 @@
       "then": {
         "required": [
           "payloadType"
-        ]
+        ],
+        "properties": {
+          "payloadType": {
+            "enum": [
+              "section-node",
+              "section-content"
+            ]
+          }
+        }
       }
     }
   ]

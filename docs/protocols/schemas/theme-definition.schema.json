@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://cms.example/schemas/theme-definition-1.1.json",
+  "$id": "urn:quest-cms:schema:theme-definition:1.1",
   "title": "Theme Definition v1.1",
   "type": "object",
   "additionalProperties": false,

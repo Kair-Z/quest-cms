@@ -1,7 +1,7 @@
 # Layout SDK（网站布局插件协议）设计规范
 
 > 版本：v1.1（基于 v1.0 修订）  
-> 状态：架构基线 / 待 v1.1 交叉验收冻结  
+> 状态：P0 条件性实现基线（架构基线；待 v1.1 交叉验收冻结）
 > 依赖：Core Plugin Protocol v1.1  
 > 适用范围：Public App 网站 Shell 的结构定义、布局插件、区域扩展和布局切换
 
@@ -137,6 +137,8 @@ interface LayoutCapabilities {
 - `defaultConfig` 必须符合 `configSchema`。
 - `capabilities` 是能力声明，不代表自动启用所有能力。
 - 一个 Layout 必须声明受保护的 `main` 逻辑区域，并在组件树中恰好渲染一次 `CorePageOutlet`；`main` 不接受普通 Slot Contribution。
+
+> v1.1 退役说明：v1.0 示例中的 `LayoutDefinition.pluginId` 不再属于 v1.1 的 LayoutDefinition；Layout 归属由 Core Manifest 的 `contributes.layouts[]` 与 Registry 记录（`LayoutRef = pluginId/layoutId`）确定。v1.0 `LayoutCapabilities` 中的 `supportsTransparentHeader`、`supportsCollapsibleSidebar`、`supportsAside`、`supportsFooter`、`supportsOverlay` 字段已退役；v1.1 的 `capabilities` 仅保留 `responsive` 与 `ssr`（见 v1.1 B.2 与 `layout-definition.schema.json`）。
 
 # 5. Layout Plugin Manifest 扩展
 
@@ -436,7 +438,7 @@ P1：
 # v1.1 统一协议修订（规范性补充；优先级高于本文旧版冲突表述）
 
 > 修订版本：v1.1  
-> 状态：Cross-Document Revision / 待最终验收冻结  
+> 状态：P0 条件性实现基线修订 / 待最终验收冻结
 > 生效规则：本节及其引用的《Cross-Plugin Contracts v1.0》与《Protocol Consistency & Migration v1.1》优先于本文 v1.0 中冲突的示例、字段说明和 P0/P1 划分。旧版内容保留用于追溯，不再作为冲突部分的实现依据。
 
 ## A. 版本与规范效力
@@ -457,12 +459,13 @@ Layout 可以决定 CorePageOutlet 在 DOM 中的位置、容器和周围结构�
 
 ### B.2 唯一 Layout Contribution 结构
 
-Layout Plugin 必须遵循 Core Manifest。`contributes.layouts[]` 的每项包含 `id`、`definition`（包内 JSON 定义文件路径）；定义文件包含 `componentEntry`、`regions`、`capabilities`、`configSchema`、`defaultConfig` 和 `presets`。组件入口不是插件级 `entry`，不得再添加顶层 `layout` 或插件级 `layout.entry` 字段。
+Layout Plugin 必须遵循 Core Manifest。`contributes.layouts[]` 的每项包含 `id`、`definition`（包内 JSON 定义文件路径）；定义文件包含 `id`、`layoutVersion`、`componentEntry`、`regions`、`capabilities`、`configSchema`、`defaultConfig` 和 `presets`。组件入口不是插件级 `entry`，不得再添加顶层 `layout` 或插件级 `layout.entry` 字段。`LayoutDefinition` 不包含 `pluginId`，插件归属由 Manifest/Registry 确定。
 
 ```ts
 type LayoutRef = `${string}/${string}` // pluginId/layoutId
 interface LayoutDefinition {
   id: string
+  layoutVersion: string
   componentEntry: string
   regions: LayoutRegionDefinition[] // 必须恰好声明一个 protected main
   capabilities: { responsive: boolean; ssr: boolean }
@@ -472,14 +475,14 @@ interface LayoutDefinition {
 }
 interface LayoutRegionDefinition {
   id: string
-  role: 'header'|'primary-navigation'|'sidebar'|'aside'|'footer'|'overlay'|'main'
+  role: 'header'|'primary-navigation'|'sidebar'|'aside'|'footer'|'overlay'|'main'|'custom'
   accepts: Array<'widget-ref'|'core-slot-ref'>
   multiple: boolean
   required?: boolean
 }
 ```
 
-`main` 必须 `required: true`、`accepts: []`，不得允许 Slot contribution；其实际内容由 CorePageOutlet 输出。标准区域必须兼容；Layout 可以增加自定义 Region，但自定义 Region 不得伪装成标准 Region。
+`main` 必须 `required: true`、`accepts: []`，不得允许 Slot contribution；其实际内容由 CorePageOutlet 输出。标准区域必须兼容；Layout 可以增加自定义 Region（`role: "custom"`），但自定义 Region 不得伪装成标准 Region。
 
 ### B.3 Slot Component Ref
 

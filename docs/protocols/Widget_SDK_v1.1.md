@@ -1,7 +1,7 @@
 # Widget SDK（页面功能组件协议）设计规范
 
 > 版本：v1.1（基于 v1.0 修订）  
-> 状态：架构基线 / 待 v1.1 交叉验收冻结  
+> 状态：P0 条件性实现基线（架构基线；待 v1.1 交叉验收冻结）
 > 依赖：Core Plugin Protocol v1.1、Page Schema v1.1  
 > 适用范围：页面构建器中的业务组件注册、配置、渲染与扩展
 
@@ -373,7 +373,7 @@ P1：
 # v1.1 统一协议修订（规范性补充；优先级高于本文旧版冲突表述）
 
 > 修订版本：v1.1  
-> 状态：Cross-Document Revision / 待最终验收冻结  
+> 状态：P0 条件性实现基线修订 / 待最终验收冻结
 > 生效规则：本节及其引用的《Cross-Plugin Contracts v1.0》与《Protocol Consistency & Migration v1.1》优先于本文 v1.0 中冲突的示例、字段说明和 P0/P1 划分。旧版内容保留用于追溯，不再作为冲突部分的实现依据。
 
 ## A. 版本与规范效力
@@ -416,6 +416,8 @@ interface WidgetDefinition {
   styleSchema?: JsonSchema
 }
 ```
+
+`category` 是必填字符串字段（`WidgetDefinition` Schema 的 `required` 包含 `category`），缺少 `category` 的定义必须拒绝注册。v1.1 `WidgetDefinition` 不包含 `pluginId`，插件归属由 Core Manifest 与 Registry 记录确定；v1.0 示例中的 `pluginId`、`description` 不属于 v1.1 Definition 字段。
 
 Definition 通过 Core Manifest 的 `contributes.widgets[].definition` 文件声明，运行时由 Widget Registry Loader 加载组件入口。SDK 不得创建独立插件 Manifest。Registry 只在插件 Enabled 且 `widget.register` 授权有效时注册。
 

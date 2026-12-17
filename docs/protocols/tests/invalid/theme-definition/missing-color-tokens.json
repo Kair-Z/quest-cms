@@ -1,0 +1,13 @@
+{
+  "id": "minimal",
+  "themeVersion": "1.0.0",
+  "name": "Minimal Theme",
+  "tokens": {
+    "typography": {
+      "font-body": "system-ui"
+    },
+    "spacing": {
+      "md": "16px"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 # Theme SDK（主题插件协议）设计规范
 
 > 版本：v1.1（基于 v1.0 修订）  
-> 状态：架构基线 / 待 v1.1 交叉验收冻结  
+> 状态：P0 条件性实现基线（架构基线；待 v1.1 交叉验收冻结）
 > 依赖：Core Plugin Protocol v1.1  
 > 适用范围：站点全局主题、Design Tokens、组件视觉预设和局部样式覆盖
 
@@ -305,7 +305,7 @@ P1：
 # v1.1 统一协议修订（规范性补充；优先级高于本文旧版冲突表述）
 
 > 修订版本：v1.1  
-> 状态：Cross-Document Revision / 待最终验收冻结  
+> 状态：P0 条件性实现基线修订 / 待最终验收冻结
 > 生效规则：本节及其引用的《Cross-Plugin Contracts v1.0》与《Protocol Consistency & Migration v1.1》优先于本文 v1.0 中冲突的示例、字段说明和 P0/P1 划分。旧版内容保留用于追溯，不再作为冲突部分的实现依据。
 
 ## A. 版本与规范效力
@@ -320,7 +320,7 @@ P1：
 
 ### B.1 Theme 不另造插件 Manifest
 
-Theme Plugin 使用 Core 的唯一 `plugin.json`，`kind: "theme"`，通过 `contributes.themes[].definition` 指向 ThemeDefinition JSON。ThemeDefinition 中的 `cssEntry` 仅是 CSS 静态资源入口，不是 JS 执行入口；不得另设顶层 `theme` 插件对象或第二套 `entry`。Theme ID 全局引用为 `themeRef = pluginId + "/" + themeId`。
+Theme Plugin 使用 Core 的唯一 `plugin.json`，`kind: "theme"`，通过 `contributes.themes[].definition` 指向 ThemeDefinition JSON。ThemeDefinition 中的 `cssEntry` 仅是 CSS 静态资源入口，不是 JS 执行入口；不得另设顶层 `theme` 插件对象或第二套 `entry`。Theme ID 全局引用为 `themeRef = pluginId + "/" + themeId`。`ThemeDefinition` 不包含 `pluginId`；v1.0 接口示例中的 `pluginId` 字段自 v1.1 起退役，归属由 Core Manifest/Registry 记录确定。
 
 ### B.2 Token 映射算法
 

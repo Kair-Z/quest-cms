@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://cms.example/schemas/widget-definition-1.1.json",
+  "$id": "urn:quest-cms:schema:widget-definition:1.1",
   "title": "Widget Definition v1.1",
   "type": "object",
   "additionalProperties": false,
@@ -9,6 +9,7 @@
     "widgetVersion",
     "componentEntry",
     "name",
+    "category",
     "configSchema",
     "defaultConfig",
     "configVersion",

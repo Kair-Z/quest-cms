@@ -1,0 +1,16 @@
+{
+  "templateSchemaVersion": "1.1",
+  "id": "com.personal.template.portfolio-home",
+  "name": "Portfolio Home",
+  "version": "1.0.0",
+  "templateType": "page",
+  "payloadType": "section-node",
+  "pageSchemaVersion": "1.1",
+  "dependencies": {
+    "plugins": [],
+    "widgets": [],
+    "themes": [],
+    "layouts": []
+  },
+  "entry": "./schema/page.json"
+}

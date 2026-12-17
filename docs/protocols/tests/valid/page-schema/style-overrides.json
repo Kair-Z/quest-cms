@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.1",
+  "root": {
+    "id": "root_valid_01",
+    "type": "page-root",
+    "config": {
+      "pageType": "home"
+    },
+    "style": {
+      "tokens": {
+        "background": "surface"
+      },
+      "overrides": {
+        "density": "compact"
+      }
+    },
+    "children": [
+      {
+        "id": "section_valid_01",
+        "type": "section",
+        "config": {
+          "containerWidth": "wide"
+        },
+        "style": {
+          "tokens": {
+            "radius": 8
+          },
+          "overrides": {
+            "spacing": "normal"
+          }
+        },
+        "responsive": {
+          "mobile": {
+            "columns": 1
+          }
+        },
+        "children": [
+          {
+            "id": "container_valid_01",
+            "type": "container",
+            "config": {},
+            "children": [
+              {
+                "id": "widget_valid_01",
+                "type": "widget",
+                "widgetRef": {
+                  "pluginId": "com.example.blog",
+                  "widgetId": "latest-posts",
+                  "pluginVersion": "1.2.0",
+                  "widgetVersion": "1.0.0",
+                  "configVersion": 1
+                },
+                "config": {
+                  "title": "Latest posts",
+                  "limit": 5
+                },
+                "style": {}
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

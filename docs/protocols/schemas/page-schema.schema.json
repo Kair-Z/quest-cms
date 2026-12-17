@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://cms.example/schemas/page-schema-1.1.json",
+  "$id": "urn:quest-cms:schema:page-schema:1.1",
   "title": "CMS Page Schema 1.1",
   "type": "object",
   "additionalProperties": false,
@@ -44,6 +44,52 @@
         }
       ]
     },
+    "styleKey": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9._-]*$"
+    },
+    "styleConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tokens": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/styleKey"
+          },
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number"
+            ]
+          }
+        },
+        "overrides": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/styleKey"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/jsonValue"
+          }
+        }
+      }
+    },
+    "responsiveConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mobile": {
+          "type": "object"
+        },
+        "tablet": {
+          "type": "object"
+        },
+        "desktop": {
+          "type": "object"
+        }
+      }
+    },
     "pageRoot": {
       "type": "object",
       "additionalProperties": false,
@@ -63,25 +109,23 @@
           "const": "page-root"
         },
         "config": {
-          "type": "object"
-        },
-        "style": {
-          "type": "object"
-        },
-        "responsive": {
           "type": "object",
           "additionalProperties": false,
+          "required": [
+            "pageType"
+          ],
           "properties": {
-            "mobile": {
-              "type": "object"
-            },
-            "tablet": {
-              "type": "object"
-            },
-            "desktop": {
-              "type": "object"
+            "pageType": {
+              "type": "string",
+              "minLength": 1
             }
           }
+        },
+        "style": {
+          "$ref": "#/$defs/styleConfig"
+        },
+        "responsive": {
+          "$ref": "#/$defs/responsiveConfig"
         },
         "children": {
           "type": "array",
@@ -113,27 +157,15 @@
           "type": "object"
         },
         "style": {
-          "type": "object"
+          "$ref": "#/$defs/styleConfig"
         },
         "responsive": {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "mobile": {
-              "type": "object"
-            },
-            "tablet": {
-              "type": "object"
-            },
-            "desktop": {
-              "type": "object"
-            }
-          }
+          "$ref": "#/$defs/responsiveConfig"
         },
         "children": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/node"
+            "$ref": "#/$defs/layoutNode"
           }
         }
       }
@@ -160,27 +192,15 @@
           "type": "object"
         },
         "style": {
-          "type": "object"
+          "$ref": "#/$defs/styleConfig"
         },
         "responsive": {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "mobile": {
-              "type": "object"
-            },
-            "tablet": {
-              "type": "object"
-            },
-            "desktop": {
-              "type": "object"
-            }
-          }
+          "$ref": "#/$defs/responsiveConfig"
         },
         "children": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/node"
+            "$ref": "#/$defs/layoutNode"
           }
         }
       }
@@ -207,27 +227,15 @@
           "type": "object"
         },
         "style": {
-          "type": "object"
+          "$ref": "#/$defs/styleConfig"
         },
         "responsive": {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "mobile": {
-              "type": "object"
-            },
-            "tablet": {
-              "type": "object"
-            },
-            "desktop": {
-              "type": "object"
-            }
-          }
+          "$ref": "#/$defs/responsiveConfig"
         },
         "children": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/node"
+            "$ref": "#/$defs/layoutNode"
           }
         }
       }
@@ -254,27 +262,15 @@
           "type": "object"
         },
         "style": {
-          "type": "object"
+          "$ref": "#/$defs/styleConfig"
         },
         "responsive": {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "mobile": {
-              "type": "object"
-            },
-            "tablet": {
-              "type": "object"
-            },
-            "desktop": {
-              "type": "object"
-            }
-          }
+          "$ref": "#/$defs/responsiveConfig"
         },
         "children": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/node"
+            "$ref": "#/$defs/layoutNode"
           }
         }
       }
@@ -301,27 +297,15 @@
           "type": "object"
         },
         "style": {
-          "type": "object"
+          "$ref": "#/$defs/styleConfig"
         },
         "responsive": {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "mobile": {
-              "type": "object"
-            },
-            "tablet": {
-              "type": "object"
-            },
-            "desktop": {
-              "type": "object"
-            }
-          }
+          "$ref": "#/$defs/responsiveConfig"
         },
         "children": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/node"
+            "$ref": "#/$defs/layoutNode"
           }
         }
       }
@@ -347,22 +331,10 @@
           "type": "object"
         },
         "style": {
-          "type": "object"
+          "$ref": "#/$defs/styleConfig"
         },
         "responsive": {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "mobile": {
-              "type": "object"
-            },
-            "tablet": {
-              "type": "object"
-            },
-            "desktop": {
-              "type": "object"
-            }
-          }
+          "$ref": "#/$defs/responsiveConfig"
         }
       }
     },
@@ -387,22 +359,10 @@
           "type": "object"
         },
         "style": {
-          "type": "object"
+          "$ref": "#/$defs/styleConfig"
         },
         "responsive": {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "mobile": {
-              "type": "object"
-            },
-            "tablet": {
-              "type": "object"
-            },
-            "desktop": {
-              "type": "object"
-            }
-          }
+          "$ref": "#/$defs/responsiveConfig"
         }
       }
     },
@@ -428,22 +388,10 @@
           "type": "object"
         },
         "style": {
-          "type": "object"
+          "$ref": "#/$defs/styleConfig"
         },
         "responsive": {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "mobile": {
-              "type": "object"
-            },
-            "tablet": {
-              "type": "object"
-            },
-            "desktop": {
-              "type": "object"
-            }
-          }
+          "$ref": "#/$defs/responsiveConfig"
         },
         "widgetRef": {
           "type": "object",
@@ -482,11 +430,8 @@
         }
       }
     },
-    "node": {
+    "layoutNode": {
       "oneOf": [
-        {
-          "$ref": "#/$defs/section"
-        },
         {
           "$ref": "#/$defs/container"
         },
@@ -511,5 +456,5 @@
       ]
     }
   },
-  "$comment": "父子关系、全树唯一 ID、最大深度/节点数、Widget Registry 引用和 Config Schema 需由 Page Schema Validator 做跨节点校验。"
+  "$comment": "Structural parent-child, required fields, basic value constraints and StyleConfig shape are enforced here. Full-tree unique node IDs, max depth/node count, Widget Registry references and version compatibility, widget configSchema, Theme Token whitelist and URL/content safety must be enforced by the code-level Semantic Validator."
 }

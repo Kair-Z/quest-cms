@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.1",
+  "root": {
+    "id": "root_neg_08",
+    "type": "page-root",
+    "config": {
+      "pageType": "home"
+    },
+    "children": [
+      {
+        "id": "section_neg",
+        "type": "section",
+        "config": {},
+        "style": {
+          "tokens": {
+            "radius": 4
+          },
+          "rawCss": ".hero { color: red; }"
+        },
+        "children": []
+      }
+    ]
+  }
+}

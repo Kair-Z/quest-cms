@@ -1,0 +1,22 @@
+{
+  "id": "sidebar",
+  "layoutVersion": "1.0.0",
+  "name": "Sidebar Layout",
+  "componentEntry": "./dist/layouts/sidebar.js",
+  "regions": [
+    {
+      "id": "main",
+      "role": "main",
+      "accepts": [],
+      "multiple": false,
+      "required": true
+    }
+  ],
+  "capabilities": {
+    "responsive": true
+  },
+  "configSchema": {
+    "type": "object"
+  },
+  "defaultConfig": {}
+}

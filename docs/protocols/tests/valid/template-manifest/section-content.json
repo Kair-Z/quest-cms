@@ -1,0 +1,22 @@
+{
+  "templateSchemaVersion": "1.1",
+  "id": "com.personal.template.section-hero-content",
+  "name": "Hero Section Content Template",
+  "version": "1.0.0",
+  "templateType": "section",
+  "category": "hero",
+  "pageType": "home",
+  "pageSchemaVersion": "1.1",
+  "payloadType": "section-content",
+  "dependencies": {
+    "plugins": [],
+    "widgets": [],
+    "themes": [],
+    "layouts": []
+  },
+  "entry": "./schema/section-content.json",
+  "metadata": {
+    "author": "Official",
+    "license": "MIT"
+  }
+}

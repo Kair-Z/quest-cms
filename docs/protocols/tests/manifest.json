@@ -1,0 +1,498 @@
+{
+  "manifestVersion": "1.0",
+  "description": "Authoritative fixture and expected-error manifest for scripts/validate_protocols.py. All paths are relative to the repository root. Every schema must declare its examples, valid fixtures, and invalid fixtures here.",
+  "expectedCounts": {
+    "schemas": 6,
+    "examples": 6,
+    "validFixtures": 4,
+    "invalidFixtures": 30
+  },
+  "schemas": {
+    "layout-definition": {
+      "examples": [
+        "docs/protocols/examples/layout-definition.example.json"
+      ],
+      "validFixtures": [],
+      "invalidFixtures": [
+        {
+          "schema": "layout-definition",
+          "file": "docs/protocols/tests/invalid/layout-definition/bad-layout-version.json",
+          "rule": "layoutVersion 必须是 SemVer 字符串",
+          "expected": {
+            "path": "layoutVersion",
+            "keyword": "pattern",
+            "messageContains": "'v1' does not match"
+          },
+          "source": {
+            "base": "docs/protocols/examples/layout-definition.example.json（精简为最小合法 Layout 基线）",
+            "modification": "将 layoutVersion 从 1.0.0 改为 v1"
+          }
+        },
+        {
+          "schema": "layout-definition",
+          "file": "docs/protocols/tests/invalid/layout-definition/invalid-region-role.json",
+          "rule": "Region role 必须来自平台枚举",
+          "expected": {
+            "path": "regions/0/role",
+            "keyword": "enum",
+            "messageContains": "'topbar' is not one of"
+          },
+          "source": {
+            "base": "docs/protocols/examples/layout-definition.example.json（精简为最小合法 Layout 基线）",
+            "modification": "将 regions[0].role 从 header 改为 topbar，仅保留 header/main 两个区域"
+          }
+        },
+        {
+          "schema": "layout-definition",
+          "file": "docs/protocols/tests/invalid/layout-definition/missing-ssr-capability.json",
+          "rule": "capabilities 必须同时声明 responsive 与 ssr",
+          "expected": {
+            "path": "capabilities",
+            "keyword": "required",
+            "messageContains": "'ssr' is a required property"
+          },
+          "source": {
+            "base": "docs/protocols/examples/layout-definition.example.json（精简为最小合法 Layout 基线）",
+            "modification": "删除 capabilities.ssr"
+          }
+        }
+      ]
+    },
+    "page-schema": {
+      "examples": [
+        "docs/protocols/examples/page-schema.example.json"
+      ],
+      "validFixtures": [
+        "docs/protocols/tests/valid/page-schema/style-overrides.json",
+        "docs/protocols/tests/valid/page-schema/nested-layout.json"
+      ],
+      "invalidFixtures": [
+        {
+          "schema": "page-schema",
+          "file": "docs/protocols/tests/invalid/page-schema/responsive-unknown-breakpoint.json",
+          "rule": "responsive 仅允许 mobile / tablet / desktop 三个断点",
+          "expected": {
+            "path": "root/children/0/responsive",
+            "keyword": "additionalProperties",
+            "messageContains": "'widescreen' was unexpected"
+          },
+          "source": {
+            "base": "docs/protocols/examples/page-schema.example.json（最小合法 Page 基线）",
+            "modification": "在 section.responsive 增加未知断点 widescreen"
+          }
+        },
+        {
+          "schema": "page-schema",
+          "file": "docs/protocols/tests/invalid/page-schema/root-config-missing-page-type.json",
+          "rule": "root.config.pageType 必填",
+          "expected": {
+            "path": "root/config",
+            "keyword": "required",
+            "messageContains": "'pageType' is a required property"
+          },
+          "source": {
+            "base": "docs/protocols/examples/page-schema.example.json（最小合法 Page 基线）",
+            "modification": "清空 root.config 对象"
+          }
+        },
+        {
+          "schema": "page-schema",
+          "file": "docs/protocols/tests/invalid/page-schema/root-config-page-type-non-string.json",
+          "rule": "root.config.pageType 必须为字符串",
+          "expected": {
+            "path": "root/config/pageType",
+            "keyword": "type",
+            "messageContains": "123 is not of type 'string'"
+          },
+          "source": {
+            "base": "docs/protocols/examples/page-schema.example.json（最小合法 Page 基线）",
+            "modification": "将 root.config.pageType 从 home 改为数字 123"
+          }
+        },
+        {
+          "schema": "page-schema",
+          "file": "docs/protocols/tests/invalid/page-schema/root-config-unknown-key.json",
+          "rule": "root.config 拒绝未知字段",
+          "expected": {
+            "path": "root/config",
+            "keyword": "additionalProperties",
+            "messageContains": "'extra' was unexpected"
+          },
+          "source": {
+            "base": "docs/protocols/examples/page-schema.example.json（最小合法 Page 基线）",
+            "modification": "在 root.config 增加未知字段 extra: true"
+          }
+        },
+        {
+          "schema": "page-schema",
+          "file": "docs/protocols/tests/invalid/page-schema/root-direct-widget.json",
+          "rule": "pageRoot.children 仅允许 Section 节点",
+          "expected": {
+            "path": "root/children/0/type",
+            "keyword": "const",
+            "messageContains": "'section' was expected"
+          },
+          "allowedAdditionalErrors": [
+            {
+              "path": "root/children/0",
+              "keyword": "additionalProperties",
+              "messageContains": "'widgetRef' was unexpected"
+            },
+            {
+              "path": "root/children/0",
+              "keyword": "required",
+              "messageContains": "'children' is a required property"
+            }
+          ],
+          "source": {
+            "base": "docs/protocols/examples/page-schema.example.json（最小合法 Page 基线）",
+            "modification": "将 root.children[0] 替换为合法 Widget 节点（不加 Section 包装）"
+          }
+        },
+        {
+          "schema": "page-schema",
+          "file": "docs/protocols/tests/invalid/page-schema/section-in-section.json",
+          "rule": "Section.children 仅允许 layoutNode，禁止 Section 嵌套 Section",
+          "expected": {
+            "path": "root/children/0/children/0/type",
+            "keyword": "const",
+            "messageContains": "'container' was expected"
+          },
+          "source": {
+            "base": "docs/protocols/examples/page-schema.example.json（最小合法 Page 基线）",
+            "modification": "在 section.children 放入一个合法 Section 节点（section_inner）"
+          }
+        },
+        {
+          "schema": "page-schema",
+          "file": "docs/protocols/tests/invalid/page-schema/section-in-container.json",
+          "rule": "Container/Grid/Flex/Columns.children 仅允许 layoutNode，禁止内嵌 Section",
+          "expected": {
+            "path": "root/children/0/children/0/children/0/type",
+            "keyword": "const",
+            "messageContains": "'container' was expected"
+          },
+          "source": {
+            "base": "docs/protocols/examples/page-schema.example.json（最小合法 Page 基线）",
+            "modification": "在 section 下加入 container，并在 container.children 放入合法 Section 节点（section_nested）"
+          }
+        },
+        {
+          "schema": "page-schema",
+          "file": "docs/protocols/tests/invalid/page-schema/style-override-invalid-key.json",
+          "rule": "style.overrides 的键必须符合 styleKey 格式",
+          "expected": {
+            "path": "root/children/0/style/overrides",
+            "keyword": "pattern",
+            "messageContains": "'#hero' does not match"
+          },
+          "source": {
+            "base": "docs/protocols/tests/valid/page-schema/style-overrides.json（合法 StyleConfig 基线，精简为单 Section）",
+            "modification": "将 style.overrides 的键从 density 改为非法选择器键 #hero"
+          }
+        },
+        {
+          "schema": "page-schema",
+          "file": "docs/protocols/tests/invalid/page-schema/style-token-invalid-key.json",
+          "rule": "style.tokens 的键必须符合 styleKey 格式",
+          "expected": {
+            "path": "root/children/0/style/tokens",
+            "keyword": "pattern",
+            "messageContains": "'.hero > div' does not match"
+          },
+          "source": {
+            "base": "docs/protocols/tests/valid/page-schema/style-overrides.json（合法 StyleConfig 基线，精简为单 Section）",
+            "modification": "将 style.tokens 的键 background 改为 .hero > div"
+          }
+        },
+        {
+          "schema": "page-schema",
+          "file": "docs/protocols/tests/invalid/page-schema/style-token-object-value.json",
+          "rule": "style.tokens 的值仅允许 string 或 number",
+          "expected": {
+            "path": "root/children/0/style/tokens/background",
+            "keyword": "type",
+            "messageContains": "is not of type 'string', 'number'"
+          },
+          "source": {
+            "base": "docs/protocols/tests/valid/page-schema/style-overrides.json（合法 StyleConfig 基线，精简为单 Section）",
+            "modification": "将 style.tokens.background 的值改为对象 {\"value\": \"#ffffff\"}"
+          }
+        },
+        {
+          "schema": "page-schema",
+          "file": "docs/protocols/tests/invalid/page-schema/style-unknown-key.json",
+          "rule": "style 顶层仅允许 tokens 与 overrides",
+          "expected": {
+            "path": "root/children/0/style",
+            "keyword": "additionalProperties",
+            "messageContains": "'rawCss' was unexpected"
+          },
+          "source": {
+            "base": "docs/protocols/tests/valid/page-schema/style-overrides.json（合法 StyleConfig 基线，精简为单 Section）",
+            "modification": "在 style 中保留 tokens 并增加未知字段 rawCss"
+          }
+        },
+        {
+          "schema": "page-schema",
+          "file": "docs/protocols/tests/invalid/page-schema/widget-ref-missing-config-version.json",
+          "rule": "widgetRef 必须声明 configVersion",
+          "expected": {
+            "path": "root/children/0/children/0/widgetRef",
+            "keyword": "required",
+            "messageContains": "'configVersion' is a required property"
+          },
+          "source": {
+            "base": "docs/protocols/examples/page-schema.example.json（最小合法 Page 基线）",
+            "modification": "移除 widgetRef.configVersion（保留 pluginId/widgetId/pluginVersion/widgetVersion）"
+          }
+        },
+        {
+          "schema": "page-schema",
+          "file": "docs/protocols/tests/invalid/page-schema/widget-with-children.json",
+          "rule": "Widget 节点禁止 children",
+          "expected": {
+            "path": "root/children/0/children/0",
+            "keyword": "additionalProperties",
+            "messageContains": "'children' was unexpected"
+          },
+          "source": {
+            "base": "docs/protocols/examples/page-schema.example.json（最小合法 Page 基线）",
+            "modification": "在 widget 节点增加 children: []"
+          }
+        }
+      ]
+    },
+    "plugin-manifest": {
+      "examples": [
+        "docs/protocols/examples/plugin-manifest.example.json"
+      ],
+      "validFixtures": [],
+      "invalidFixtures": [
+        {
+          "schema": "plugin-manifest",
+          "file": "docs/protocols/tests/invalid/plugin-manifest/bad-semver.json",
+          "rule": "Manifest version 必须为 SemVer",
+          "expected": {
+            "path": "version",
+            "keyword": "pattern",
+            "messageContains": "'latest' does not match"
+          },
+          "source": {
+            "base": "docs/protocols/examples/plugin-manifest.example.json",
+            "modification": "将 version 从 1.2.0 改为 latest"
+          }
+        },
+        {
+          "schema": "plugin-manifest",
+          "file": "docs/protocols/tests/invalid/plugin-manifest/extra-trust-field.json",
+          "rule": "Manifest 不得自报 trustLevel 等未声明字段",
+          "expected": {
+            "path": "<root>",
+            "keyword": "additionalProperties",
+            "messageContains": "'trustLevel' was unexpected"
+          },
+          "source": {
+            "base": "docs/protocols/examples/plugin-manifest.example.json",
+            "modification": "在根对象增加 trustLevel: \"official\""
+          }
+        },
+        {
+          "schema": "plugin-manifest",
+          "file": "docs/protocols/tests/invalid/plugin-manifest/path-traversal-entry.json",
+          "rule": "entry 必须为包内安全相对路径",
+          "expected": {
+            "path": "entry/admin",
+            "keyword": "pattern",
+            "messageContains": "'./../escape.js' does not match"
+          },
+          "source": {
+            "base": "docs/protocols/examples/plugin-manifest.example.json",
+            "modification": "将 entry.admin 从 ./dist/admin-entry.js 改为 ./../escape.js"
+          }
+        },
+        {
+          "schema": "plugin-manifest",
+          "file": "docs/protocols/tests/invalid/plugin-manifest/unknown-kind.json",
+          "rule": "kind 必须为受支持的顶层插件类型",
+          "expected": {
+            "path": "kind",
+            "keyword": "enum",
+            "messageContains": "'widget' is not one of"
+          },
+          "source": {
+            "base": "docs/protocols/examples/plugin-manifest.example.json",
+            "modification": "将 kind 从 feature 改为 widget"
+          }
+        }
+      ]
+    },
+    "template-manifest": {
+      "examples": [
+        "docs/protocols/examples/template-manifest.example.json"
+      ],
+      "validFixtures": [
+        "docs/protocols/tests/valid/template-manifest/section.json",
+        "docs/protocols/tests/valid/template-manifest/section-content.json"
+      ],
+      "invalidFixtures": [
+        {
+          "schema": "template-manifest",
+          "file": "docs/protocols/tests/invalid/template-manifest/page-missing-payload-type.json",
+          "rule": "page 模板必须声明 payloadType=page-schema",
+          "expected": {
+            "path": "<root>",
+            "keyword": "required",
+            "messageContains": "'payloadType' is a required property"
+          },
+          "source": {
+            "base": "docs/protocols/examples/template-manifest.example.json（精简为最小合法 page 模板）",
+            "modification": "删除 payloadType 字段"
+          }
+        },
+        {
+          "schema": "template-manifest",
+          "file": "docs/protocols/tests/invalid/template-manifest/page-wrong-payload-type.json",
+          "rule": "page 模板的 payloadType 只能是 page-schema",
+          "expected": {
+            "path": "payloadType",
+            "keyword": "const",
+            "messageContains": "'page-schema' was expected"
+          },
+          "source": {
+            "base": "docs/protocols/examples/template-manifest.example.json（精简为最小合法 page 模板）",
+            "modification": "将 payloadType 从 page-schema 改为 section-node"
+          }
+        },
+        {
+          "schema": "template-manifest",
+          "file": "docs/protocols/tests/invalid/template-manifest/section-invalid-payload-type.json",
+          "rule": "section 模板的 payloadType 只能为 section-node 或 section-content",
+          "expected": {
+            "path": "payloadType",
+            "keyword": "enum",
+            "messageContains": "'page-schema' is not one of"
+          },
+          "source": {
+            "base": "docs/protocols/tests/valid/template-manifest/section.json",
+            "modification": "将 payloadType 从 section-node 改为 page-schema"
+          }
+        },
+        {
+          "schema": "template-manifest",
+          "file": "docs/protocols/tests/invalid/template-manifest/section-missing-payload-type.json",
+          "rule": "section 模板必须声明 payloadType",
+          "expected": {
+            "path": "<root>",
+            "keyword": "required",
+            "messageContains": "'payloadType' is a required property"
+          },
+          "source": {
+            "base": "docs/protocols/tests/valid/template-manifest/section.json",
+            "modification": "删除 payloadType 字段"
+          }
+        }
+      ]
+    },
+    "theme-definition": {
+      "examples": [
+        "docs/protocols/examples/theme-definition.example.json"
+      ],
+      "validFixtures": [],
+      "invalidFixtures": [
+        {
+          "schema": "theme-definition",
+          "file": "docs/protocols/tests/invalid/theme-definition/missing-color-tokens.json",
+          "rule": "tokens 必须包含必需的 color 分组",
+          "expected": {
+            "path": "tokens",
+            "keyword": "required",
+            "messageContains": "'color' is a required property"
+          },
+          "source": {
+            "base": "docs/protocols/examples/theme-definition.example.json（精简为 tokens 基线）",
+            "modification": "删除 tokens.color，仅保留 typography 与 spacing"
+          }
+        },
+        {
+          "schema": "theme-definition",
+          "file": "docs/protocols/tests/invalid/theme-definition/preset-missing-widget-ref.json",
+          "rule": "componentPresets 每项必须声明 widgetRef",
+          "expected": {
+            "path": "componentPresets/0",
+            "keyword": "required",
+            "messageContains": "'widgetRef' is a required property"
+          },
+          "source": {
+            "base": "docs/protocols/examples/theme-definition.example.json",
+            "modification": "移除 componentPresets[0].widgetRef"
+          }
+        },
+        {
+          "schema": "theme-definition",
+          "file": "docs/protocols/tests/invalid/theme-definition/unknown-token-group.json",
+          "rule": "tokens 仅允许协议声明的 Token 分组",
+          "expected": {
+            "path": "tokens",
+            "keyword": "additionalProperties",
+            "messageContains": "'customGroup' was unexpected"
+          },
+          "source": {
+            "base": "docs/protocols/examples/theme-definition.example.json（精简为 tokens 基线）",
+            "modification": "在 tokens 增加未知分组 customGroup"
+          }
+        }
+      ]
+    },
+    "widget-definition": {
+      "examples": [
+        "docs/protocols/examples/widget-definition.example.json"
+      ],
+      "validFixtures": [],
+      "invalidFixtures": [
+        {
+          "schema": "widget-definition",
+          "file": "docs/protocols/tests/invalid/widget-definition/invalid-ssr-mode.json",
+          "rule": "capabilities.ssrMode 必须为协议允许的 SSR 模式",
+          "expected": {
+            "path": "capabilities/ssrMode",
+            "keyword": "enum",
+            "messageContains": "'client-only-optional' is not one of"
+          },
+          "source": {
+            "base": "docs/protocols/examples/widget-definition.example.json",
+            "modification": "将 capabilities.ssrMode 从 ssr 改为 client-only-optional"
+          }
+        },
+        {
+          "schema": "widget-definition",
+          "file": "docs/protocols/tests/invalid/widget-definition/missing-category.json",
+          "rule": "WidgetDefinition 的 category 必填",
+          "expected": {
+            "path": "<root>",
+            "keyword": "required",
+            "messageContains": "'category' is a required property"
+          },
+          "source": {
+            "base": "docs/protocols/examples/widget-definition.example.json",
+            "modification": "删除 category: \"blog\""
+          }
+        },
+        {
+          "schema": "widget-definition",
+          "file": "docs/protocols/tests/invalid/widget-definition/missing-compatibility.json",
+          "rule": "WidgetDefinition 的 compatibility 必填",
+          "expected": {
+            "path": "<root>",
+            "keyword": "required",
+            "messageContains": "'compatibility' is a required property"
+          },
+          "source": {
+            "base": "docs/protocols/examples/widget-definition.example.json",
+            "modification": "删除 compatibility 字段"
+          }
+        }
+      ]
+    }
+  }
+}
